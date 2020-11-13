@@ -23,21 +23,23 @@
 <details> 
 <summary> GIT </summary> 
 
- * [Установка и настройка](https://github.com/uniqcle/GIT/wiki#install-and-settings)
- * [Игнорирование файлов](https://github.com/uniqcle/GIT/wiki#ignoring-files)
- * [Клонирование](https://github.com/uniqcle/GIT/wiki#cloning)
- * [Индексирование](https://github.com/uniqcle/GIT/wiki#indexing)
- * [Удаление файла из индекса и переименование](https://github.com/uniqcle/GIT/wiki#deleting-file-from-index-and-rename)
- * [Удаление из Stage области](https://github.com/uniqcle/GIT/wiki#deleting-from-stage)
- * [Просмотр изменений](https://github.com/uniqcle/GIT/wiki#show-changes)
- * [Отмена изменений](https://github.com/uniqcle/GIT/wiki#cancelling-changing)
- * [Выполнение коммита](https://github.com/uniqcle/GIT/wiki#making-commit)
- * [Отмена коммитов](https://github.com/uniqcle/GIT/wiki#cancel-commits)
- * [Работа с удаленным репозиторием](https://github.com/uniqcle/GIT/wiki#work-with-remote-repo)
- * [Работа с метками](https://github.com/uniqcle/GIT/wiki#work-with-labels)
- * [Ветвления](https://github.com/uniqcle/GIT/wiki#branches)
- * [Мержинг](https://github.com/uniqcle/GIT/wiki#merging)
- * [История коммитов](https://github.com/uniqcle/GIT/wiki#history-commits)
- * [Общие команды](https://github.com/uniqcle/GIT/wiki#general-commands)
+https://github.com/uniqcle/Web-Environment/wiki/GIT#install-and-settings
+
+ * [Установка и настройка](https://github.com/uniqcle/Web-Environment/wiki/GIT#install-and-settings)
+ * [Игнорирование файлов](https://github.com/uniqcle/Web-Environment/wiki/GIT#ignoring-files)
+ * [Клонирование](https://github.com/uniqcle/Web-Environment/wiki/GIT#cloning)
+ * [Индексирование](https://github.com/uniqcle/Web-Environment/wiki/GIT#indexing)
+ * [Удаление файла из индекса и переименование](https://github.com/uniqcle/Web-Environment/wiki/GIT#deleting-file-from-index-and-rename)
+ * [Удаление из Stage области](https://github.com/uniqcle/Web-Environment/wiki/GIT#deleting-from-stage)
+ * [Просмотр изменений](https://github.com/uniqcle/Web-Environment/wiki/GIT#show-changes)
+ * [Отмена изменений](https://github.com/uniqcle/Web-Environment/wiki/GIT#cancelling-changing)
+ * [Выполнение коммита](https://github.com/uniqcle/Web-Environment/wiki/GIT#making-commit)
+ * [Отмена коммитов](https://github.com/uniqcle/Web-Environment/wiki/GIT#cancel-commits)
+ * [Работа с удаленным репозиторием](https://github.com/uniqcle/Web-Environment/wiki/GIT#work-with-remote-repo)
+ * [Работа с метками](https://github.com/uniqcle/Web-Environment/wiki/GIT#work-with-labels)
+ * [Ветвления](https://github.com/uniqcle/Web-Environment/wiki/GIT#branches)
+ * [Мержинг](https://github.com/uniqcle/Web-Environment/wiki/GIT#merging)
+ * [История коммитов](hhttps://github.com/uniqcle/Web-Environment/wiki/GIT#history-commits)
+ * [Общие команды](https://github.com/uniqcle/Web-Environment/wiki/GIT#general-commands)
 
 </details>
