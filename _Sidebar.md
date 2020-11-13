@@ -9,7 +9,6 @@
   - [Vim](https://github.com/uniqcle/Web-Environment/wiki/Linux#vim)  
 * Programming
   - [Basics](https://github.com/uniqcle/Web-Environment/wiki/Linux#basic-bash)
-
 * Installing LAMP/LEMP
   - [LAMP](https://github.com/uniqcle/Web-Environment/wiki/Linux#installing-lamp)
   - [LEMP](https://github.com/uniqcle/Web-Environment/wiki/Linux#installing-lemp)
