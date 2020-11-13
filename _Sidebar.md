@@ -23,8 +23,6 @@
 <details> 
 <summary> GIT </summary> 
 
-https://github.com/uniqcle/Web-Environment/wiki/GIT#install-and-settings
-
  * [Установка и настройка](https://github.com/uniqcle/Web-Environment/wiki/GIT#install-and-settings)
  * [Игнорирование файлов](https://github.com/uniqcle/Web-Environment/wiki/GIT#ignoring-files)
  * [Клонирование](https://github.com/uniqcle/Web-Environment/wiki/GIT#cloning)
