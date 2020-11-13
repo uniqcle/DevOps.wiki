@@ -569,3 +569,232 @@ done
 
 ### Дополнительно ###
 [bash-handbook](https://github.com/denysdovhan/bash-handbook)
+
+## Installing Web Environment
+
+### Installing LAMP ###
+ 
+```php
+sudo su                          # Переход в режим супер пользователя. Затем ввод пароля
+apt-get update                   # Обновление пакетов 
+apt-get install apache2          # Установка вебсервера Apache
+apache2  -v                      # Проверка установленной версии. Также проверить можно перейти на localhost/ в браузере.
+service apache2 stop             # Остановка вебсервера Apache
+service apache2 start            # Запуск вебсервера Apache
+apt-get install mysql-server     # Установка БД MySQL. Установка пароля root для MySQL
+mysql –V                         # Проверка установки
+mysql –uroot –p                  # Работа с MySQL из командой строки. Пароль root
+apt-get install php php-mcrypt php-mysql libapache2-mod-php7.0    # Установка php
+```
+*[Основные операции при использовании LAMP в Ubuntu 16.04](http://deepark.ru/post_12_%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5+%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B8+%D0%BF%D1%80%D0%B8+%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B8+LAMP+%D0%B2+Ubuntu+16.04.html)
+
+### Installing LEMP
+Установка nginx, php, mysql в ОС Linux
+```php
+sudo su                                # Переход в режим супер пользователя
+sudo apt-get update                    # Сначала обновляем репозиториии
+sudo apt-get install nginx             #Устанавалием nginx - локальный хостинг
+nginx –v                               # Проверка установки
+sudo apt-get install mysql-server      #Устанавливаем mysql. Пароль root
+mysql –V                               # Проверка установки mysql  
+sudo apt-get install php7.0 php7.0-fpm php-mysql   #Устанавливаем php
+
+#Если возникают проблемы с установкой, используем команды (иначе пропускаем):
+sudo apt-add-repository ppa:ondrej/php
+sudo apt-get update
+sudo apt-get install php7.0 php7.0-fpm
+service php7.0-fpm status             # Проверка установки пакета php-fpm
+```
+
+### Local settings website LAMP
+
+```php
+sudo su                         # Переходим в режим супер пользователя
+cd  /var/www                    # Переходим в папку var/www   там лежат сайты
+mkdir  test-lamp.local          # Создаем папку с сайтом
+nano index.php                  # Создаем файл index.php
+cd  /etc/apache2/sites-available/  # Переходим к конфигурационным файлам, где апач их хранит
+cp 000-default.conf  test-lamp.local.conf  # Копируем конфигурационный файл по умолч. 000-default.conf  в файл [имя сайта].conf
+
+# Редактирование конфигурационного файла. 
+# Server Name test-lamp.local   
+# DocumentRoot  /var/www/test-lamp.local
+nano test-lamp.local.conf 
+
+a2ensite test-lamp.local       # Теперь необходимо сайт включить. Есть сайты доступные sites-available, а есть активированные (включенные)sites-enabled
+
+nano /etc/hosts                # Теперь необходимо сайт включить в службе ДНС
+# Также не забыть правки в файле hosts C:\Windows\System32\drivers\etc\  
+# Все! В браузере вводим test-lamp.local/
+```
+
+### Local settings website LEMP
+```php
+sudo su                       # Переходим в режим супер пользователя
+cd  /var/www                  # Переходим в папку var/www   там лежат сайты
+mkdir  test-lemp.local        # Создаем папку с сайтом
+nano index.php                # Создаем файл index.php
+nano /etc/hosts               # Создаем настройку в файле hosts 127.0.0.1
+cd /etc/nginx                 # Переходим к настройке конфигурации на сервере
+cd  /etc/nginx/sites-available/  # Переходим к конфигурационным файлам, где nginx их хранит. Есть сайты доступные sites-available, а есть активированные (включенные)sites-enabled
+cp default  test-lemp.local   # Создадим копию конфигурационного файла
+nano test-lemp.local          # Подправляем файл с настройками
+nginx -t                      # Проверяем настройки на валидность
+#Теперь сайт необходимо активировать. Ln –s говорит, что нужно сделать ссылку на файл и поместить ее в следующую директорию
+ln –s /etc/nginx/sites-available/test-lemp.local  /etc/nginx/sites-enabled/test-lemp.local/
+Service nginx restart        # Далее необходимо перезагрузить вебсервер
+```
+### Port Forwarding ###
+```VirtualBox -> Настройки -> Сеть -> Дополнительно -> Проброс портов ```
+
+Добавляем новое правило
+
+Порт гостя - это порт, на котором работает веб-сервер внутри виртуальной машины. По-умолч., apache работает на 80 порту
+
+Порт хоста - выбираем самостоятельно, главное не попасть в уже используемые. Например, 8081
+
+Остальные поля можно оставить пустые. 
+
+После того, как прописали в файле hosts сайты, доступ к нему может быть site.ru:порт
+
+### Vagrant ###
+
+#### Настройка Vagrantfile с помощью Puphpet ####
+
+```Vagrantfile``` должен находиться в папке с проектом. В нем инструкции по установке окружения. Установить Ubuntu, nginx, php7.0 и т д.
+
+Для написания Vagrantfile используют сервис ```https://puphpet.com/```
+
+##### Deploy to Local Host ##### 
+```php
+# MACHINES
+# Internal Identifier
+m1                # ID машины, с которой будем работать в консоле с помощью команд Vagrant. Лучше кратко называть
+# Hostname 
+machine1.puphpet  # Имя машины, отображаемое в VirtualBox
+# IP Address     
+192.168.56.101    # IP адрес Виртуалки. Обычно для VirtualBox этот IP
+# Memory
+2048              # Добавляем память в мб
+
+# FORWARDED PORTS
+Оставляем по-умолчанию
+
+# SHARED FOLDERS
+# Folder Source Связываем папки
+C:/m2/www        # Папка на host-машине
+# Folder Target
+/var/www         # Папка на guest-машине
+```
+
+##### System Packages ##### 
+``` Оставляем по-умолч., можно добавить некоторые пакеты ```
+
+##### Users & Groups #####
+``` Оставляем по-умолч.  ```
+
+##### Locale ##### 
+``` Оставляем по-умолч. ```
+
+##### Firewall ##### 
+``` Оставляем по-умолч. ```
+
+##### Resolv ##### 
+``` Оставляем по-умолч. ``` Позволяет указывать DNS-сервера для локально. машины. Но бывает из-за нее проблемы, поэтому лучше убрать
+
+##### Cron Jobs ##### 
+``` Оставляем по-умолч. ```
+
+##### Custom Files ##### 
+``` Оставляем по-умолч. ```
+
+##### Install Nginx ##### 
+``` Снимаем галочку ```
+
+##### Install Apache #####
+```php
+# VIRTUAL HOSTS VHOST1
+# Server Name
+project2.loc       # Имя для веб-сайта
+# Server Aliases
+www.project2.loc   # Алиас
+# Document Root
+/var/www/project2.loc/  # Папка, в которой находятся файлы проекта
+# Port
+80                      # Порт, на котором работает веб-сервер. Оставляем по-умолч.
+
+# VIRTUAL HOST DIRECTORY/LOCATION/FILES DIRECTIVES
+# Path
+/var/www/project2.loc/
+
+Остальные настройки по-умолч.
+```
+
+##### Let's Encrypt  ##### 
+``` Оставляем по-умолч. Спец. программа, чтобы делать защещенные соединения для сайтов```
+
+##### Install PHP #####
+``` Оставляем по-умолч. ```
+
+##### Ruby #####
+``` Оставляем по-умолч. Это требуется установщику ```
+
+##### Python #####
+``` Оставляем по-умолч. ```
+
+##### NODE.JS и Install MariaDB ##### 
+``` Оставляем по-умолч. ```
+
+##### Install MySQL ##### 
+```php 
+# Version
+5.7           # Версия MySql
+# Root Password
+root
+# USERS USER1
+# Username
+remoteadmin   # Создадим дополнит. пользователя
+# Password
+123456 
+
+# DATABASES
+Создавать БД не будем
+
+# GRANTS
+# User
+remoteadmin   # Дадим пользователю дополнит. права
+# Privileges
+ALL
+ ```
+
+##### Install PostgreSQL, MongoDB, Redis, SQLite, MailHog, Beanstalkd, RabbitMQ, Elastic Search #####
+``` Оставляем по-умолч. ```
+
+Далее скачиваем архив ```puphpet.zip``` с Vagrantfile
+
+#### Развертываем окружение с помощью Vagrantfile ####
+
+1. Распаковываем архив и содержимое папки ```0UGhr0``` переносим в проект project2
+
+2. Проверить пользователя и группу на www-data в файле 0UGhr0/puphpet/config.yaml (где 0UGhr0 - папка из архива конфигуратора):
+```
+...
+synced_folder:
+    folder1:
+        owner: www-data
+        group: www-data
+...
+```
+
+3. Переходим в папку с проектом ```cd C:\m2\www\project2\ ```
+
+4. Поднимаем виртуальную машину ```vagrant up```
+
+#### Команды Vagrant ####
+```php
+vagrant global-status  # Просмотр список запущенных виртуальных машин
+vagrant halt [id]      # Остановка машины
+vagrant up [id]        # Запуск машины
+vagrant ssh            # Зайти на сервер
+vagrant destroy [id]   # удалить виртуалку
+```
