@@ -73,5 +73,7 @@
 <summary> Tools </summary>
 
 * [PhpStorm](https://github.com/uniqcle/Web-Environment/wiki/PhpStorm)
+* Debugging
+* PHPUnit
 
 </details>
