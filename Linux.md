@@ -8,7 +8,9 @@ unalias project                            # Удаляем alias
 //Обязательно переоткрыть терминал
 ```
 
-### Directories ###
+## Basics
+
+### Directories  
 ls
 ```php
 ls                       # Выводит список содержимого директории
