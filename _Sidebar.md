@@ -37,7 +37,7 @@
  * [Работа с метками](https://github.com/uniqcle/Web-Environment/wiki/GIT#work-with-labels)
  * [Ветвления](https://github.com/uniqcle/Web-Environment/wiki/GIT#branches)
  * [Мержинг](https://github.com/uniqcle/Web-Environment/wiki/GIT#merging)
- * [История коммитов](hhttps://github.com/uniqcle/Web-Environment/wiki/GIT#history-commits)
+ * [История коммитов](https://github.com/uniqcle/Web-Environment/wiki/GIT#history-commits)
  * [Общие команды](https://github.com/uniqcle/Web-Environment/wiki/GIT#general-commands)
 
 </details>
