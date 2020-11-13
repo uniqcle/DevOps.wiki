@@ -798,3 +798,193 @@ vagrant up [id]        # Запуск машины
 vagrant ssh            # Зайти на сервер
 vagrant destroy [id]   # удалить виртуалку
 ```
+
+## Sphinx
+- [Commands](https://github.com/uniqcle/Linux/wiki/Sphinx#commands)
+- [Sphinx Yii](https://github.com/uniqcle/Linux/wiki/Sphinx#sphinx-yii)
+- [Sphinx Bitrix](https://github.com/uniqcle/Linux/wiki/Sphinx#bitrix)
+
+### Commands
+```
+searchd                # Запустить Sphinx search
+searchd --stop         # Остановить Sphinx search
+indexer --all          # Выполнить индексацию
+indexer --rotate --all # Переиндексация без переустановки демона
+searchd --status       # Статус Sphinx search
+searchd --help         # Помощь по командам 
+```
+
+### Sphinx YII
+
+Sphinx решает проблемы производительности
+* [Installing & Configuring Server](https://github.com/uniqcle/Yii2/wiki/Sphinx#installing--configuring-server)
+* [Configuring Yii2](https://github.com/uniqcle/Yii2/wiki/Sphinx#configuring-yii2)
+* [Developing](https://github.com/uniqcle/Yii2/wiki/Sphinx#developing)
+
+### Installing & Configuring Server
+
+```php
+sudo add-apt-repository ppa:builds/sphinxsearch-rel22  //Добавляем репозиторий
+sudo apt-get update                                    //Выполняем обновление
+sudo apt-get install sphinxsearch                      //Установка
+sudo service sphinxsearch start                        //Запускаем процесс
+```
+Она запускает индексы, но для того, чтобы сфинкс знал какие индексы создавать необходимо сконфигурировать
+
+* Открываем папку ```/etc/sphinxsearch``` в ней ```sphinx.conf```
+* Сохраняем старый под другим именем ```mv sphinx.conf sphinx_old.conf```
+* Создаем новый ```nano sphinx.conf```
+```
+source news_content
+{
+  type          = mysql
+  sql_host      = localhost
+  sql_user      = yii2user
+  sql_pass      = 111111
+  sql_db        = yii2advanced
+  sql_port      = 3306
+  sql_query     = \
+  SELECT id, content \
+  FROM news
+  #sql_query     = \
+  #SELECT id, content, status, content as content_attribute \
+  #FROM news
+  #sql_attr_uint = status
+  #sql_attr_string = content_attribute
+}
+index idx_news_content
+{
+  source            = news_content
+  path              = /var/lib/sphinxsearch/data/test1
+  docinfo           = extern
+  charset_type      = sbcs
+}
+searchd
+{
+  listen            = localhost:9306:mysql41
+  log               = /var/log/sphinxsearch/searchd.log
+  query_log         = /var/log/sphinxsearch/query.log
+  read_timeout      = 5
+  max_children      = 30
+  pid_file          = /var/run/sphinxsearch/searchd.pid
+  max_matches       = 1000
+  seamless_rotate   = 1
+  preopen_indexes   = 1
+  unlink_old        = 1
+  binlog_path       = /var/lib/sphinxsearch/data
+}
+```
+* Останавливаем процесс Sphinx перед процедурой создания индекса 
+
+```sudo service sphinxsearch stop```
+* Запускаем индекс 
+
+```sudo indexer --all```
+> Возможно будут возникать Warnings, лучше обновиться до 3-й версии Sphinx'a
+
+* Запускаем процесс 
+
+```sudo service sphinxsearch start ```
+
+### Configuring Yii2
+```https://github.com/yiisoft/yii2-sphinx```
+
+1. Устанавливаем
+
+В папке с проектом запускаем ```composer require --prefer-dist yiisoft/yii2-sphinx```
+
+2. Настраиваем
+
+Подключаем проект к программе Sphinx
+
+```frontend/config/main-local.php```
+```php
+'components' => [
+     'sphinx' => [
+        'class' => 'yii\sphinx\Connection',
+        'dsn' => 'mysql:host=127.0.0.1;port=9306;dbname=yii2advanced',
+        'username' => 'yii2user',
+        'password' => '111111',
+    ],
+    ...
+],
+```
+### Developing
+...
+
+## Bitrix
+```php
+source bx_content
+{
+  type          = mysql
+  sql_host      = localhost
+  sql_user      = user
+  sql_pass      = !PassWord!2020
+  sql_db        = bitrixdb
+  sql_port      = 3306
+  sql_query     = SELECT NAME FROM b_iblock_element;
+  #sql_query     = \
+  #SELECT id, content, status, content as content_attribute \
+  #FROM news
+  #sql_attr_uint = status
+  #sql_attr_string = content_attribute
+}
+index idx_bx_content
+{
+ # source            = bx_content
+ # path              = path = /var/lib/sphinxsearch/data
+ #  docinfo           = extern
+ # charset_type      = sbcs
+
+     #main settings
+        type = rt
+        path = /var/lib/sphinxsearch/data/bitrix
+        docinfo = inline
+    #choose appropriate type of morphology to use
+        #morphology = lemmatize_ru_all, lemmatize_en_all,  stem_enru
+        morphology = stem_enru, soundex
+    #these settings are used by bitrix:search.title component
+        dict = keywords
+        prefix_fields = title
+        infix_fields=
+        min_prefix_len = 2
+    #all fields must be defined exactly as followed
+        rt_field = title
+        rt_field = body
+        rt_attr_uint = module_id
+        rt_attr_string = module
+        rt_attr_uint = item_id
+        rt_attr_string = item
+        rt_attr_uint = param1_id
+        rt_attr_string = param1
+        rt_attr_uint = param2_id
+        rt_attr_string = param2
+        rt_attr_timestamp = date_change
+        rt_attr_timestamp = date_to
+        rt_attr_timestamp = date_from
+        rt_attr_uint = custom_rank
+        rt_attr_multi = tags
+        rt_attr_multi = right
+        rt_attr_multi = site
+        rt_attr_multi = param
+}
+searchd
+{
+    listen = 127.0.0.1:9312
+    listen = 127.0.0.1:9306:mysql41
+    log       = /var/log/sphinxsearch/searchd.log
+    query_log   = /var/log/sphinxsearch/query.log
+    read_timeout  = 5
+    max_children  = 30
+    pid_file    = /var/run/sphinxsearch/searchd.pid
+    ##max_matches   = 1000
+    seamless_rotate = 1
+    preopen_indexes = 1
+    unlink_old    = 1
+    workers     = threads # for RT to work
+    binlog_path   = /var/lib/sphinxsearch/data/
+    binlog_max_log_size = 512M
+    binlog_flush    = 2
+    rt_flush_period   = 3600
+}
+```
