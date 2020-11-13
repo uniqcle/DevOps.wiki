@@ -572,7 +572,7 @@ done
 ### Дополнительно ###
 [bash-handbook](https://github.com/denysdovhan/bash-handbook)
 
-## Installing Web Environment
+## Installing LAMP/LEMP
 
 ### Installing LAMP ###
  
@@ -607,6 +607,8 @@ sudo apt-get update
 sudo apt-get install php7.0 php7.0-fpm
 service php7.0-fpm status             # Проверка установки пакета php-fpm
 ```
+
+## Settings LAMP/LEMP
 
 ### Local settings website LAMP
 
@@ -659,7 +661,7 @@ Service nginx restart        # Далее необходимо перезагр�
 
 После того, как прописали в файле hosts сайты, доступ к нему может быть site.ru:порт
 
-### Vagrant ###
+## Vagrant 
 
 #### Настройка Vagrantfile с помощью Puphpet ####
 
