@@ -1,6 +1,5 @@
 Welcome-to-the-GIT-wiki!
 ### Install and Settings ###
-#### Установка и настройка ####
 
 ```php 
 git version                                #Узнать последнюю версию
