@@ -17,6 +17,7 @@
   - [LEMP](https://github.com/uniqcle/Web-Environment/wiki/Linux#local-settings-website-lemp)
   - [Vagrant](https://github.com/uniqcle/Web-Environment/wiki/Linux#vagrant)
 * [Sphinx](https://github.com/uniqcle/Web-Environment/wiki/Linux#sphinx)
+* [Nginx](https://github.com/uniqcle/Web-Environment/wiki/Nginx)
 
 </details>
 
