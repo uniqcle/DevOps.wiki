@@ -2,7 +2,7 @@ Welcome-to-the-GIT-wiki!
 ### Install and Settings ###
 
 ```php 
-git version                                #Узнать последнюю версию
+git --version                              #Узнать последнюю версию
 git config --global user.name "uniqcle"    #Настройка пользователя и емейл. Пользователь и емейл, под которым будут отражаться коммиты  
 git config --global user.email uniqcle@yandex.ru
 git config –-list                          #Выдает список конфигурации 
