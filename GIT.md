@@ -52,6 +52,7 @@ git clone git@github.com:nicothin/web-design.git foldername  #клонирова
 ### Indexing ###
 
 ```php
+git ls-files                 # Что находится в stage
 git add .                    #Добавление/индексирование всех файлов
 git add licence.php          #или одного
 git add "*.txt"              #Добавление в индекс перед коммитом
