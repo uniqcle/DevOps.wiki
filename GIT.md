@@ -141,8 +141,6 @@ git remote remove origin   # убрать привязку удалённого 
 git remote rm origin       # удалить привязку удалённого репозитория
 git remote show origin     # получить данные об удалённом репозитории с сокращенным именем origin
 git fetch origin           # Получить изменения с помощью fetch
-# или Pull - Вытягивает изменения и мержит их с уже существующим.
-git Pull origin 
 git remote rename origin test   # Переименовывает origin в test
 git fetch origin           # скачать все ветки с удаленного репозитория (с сокр. именем origin), но не сливать со своими ветками
 # то же, но скачивается только указанная ветка
