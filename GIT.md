@@ -77,6 +77,7 @@ git mv readme_new.md folder/ # переместить файл readme_new.md в 
 ### Deleting from Stage ###
 
 ```php
+git ls-files                # show files in the staging area
 git reset HEAD              # убрать из индекса все индексированные файлы
 git reset HEAD hello.txt    # убираем файл из stage-области 
 ```
