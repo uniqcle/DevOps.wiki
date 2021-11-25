@@ -66,10 +66,11 @@ git stash pop                #Извлечение результатов
 Удаление файла (просто удалить отслеживаемый файл из папки недостаточно, нужно сделать его неотслеживаемым и отправить коммит)
 
 ```php
+git ls-files                # show files in the staging area
 git rm text.txt             # Удалить из отслеживаемых неиндексированный файл (файл будет удален из папки)
 git rm -f text.txt          # удалить из отслеживаемых индексированный файл (файл будет удален из папки)
 git rm --cached readme.txt  # Удалить из отслеживаемых индексированный файл (файл останется на месте)
-git rm --cached -r folder   # удалить папку из отслеживаемых (папка останется на месте)
+git rm --cached -r bin/     # delete files from the staging area
 git mv text.txt test_new.txt # переименовать файл «text.txt» в «test_new.txt»
 git mv readme_new.md folder/ # переместить файл readme_new.md в папку folder/ (должна существовать)
 ```
@@ -77,7 +78,6 @@ git mv readme_new.md folder/ # переместить файл readme_new.md в 
 ### Deleting from Stage ###
 
 ```php
-git ls-files                # show files in the staging area
 git reset HEAD              # убрать из индекса все индексированные файлы
 git reset HEAD hello.txt    # убираем файл из stage-области 
 ```
