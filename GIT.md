@@ -21,6 +21,7 @@ git config user.email
 git config –-unset-all –-global user.email #Удаление определенной настройки 
 git init                                   #создать новый проект в текущей папке 
 git init folder-name                       #создать новый проект в указанной папке
+git config --list --global --show-origin   # путь до настроек --local --global --system
 ```
 
 ### Ignoring Files ###
