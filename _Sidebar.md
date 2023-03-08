@@ -1,4 +1,4 @@
-<details> 
+<details open> 
 <summary> Linux </summary> 
 
 * Basics
@@ -21,7 +21,7 @@
 
 </details>
 
-<details> 
+<details open> 
 <summary> GIT </summary> 
 
  * [Install and Settings](https://github.com/uniqcle/Web-Environment/wiki/GIT#install-and-settings)
