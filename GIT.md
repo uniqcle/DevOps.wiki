@@ -136,6 +136,7 @@ git remote                  # показывает какие репозитор
 git remote –v               # Чтобы посмотреть, какому URL соответствует сокращённое имя в Git. показать список удалённых репозиториев, связанных с этим
 git remote add origin git://github.com/schacon/ticgit.git  # Добавляет origin депозиторий
 git remote add test git://github.com/paulboone/ticgit.git  # Добавляет новый удалённый git-репозиторий под именем-сокращением, к которому будет проще обращаться, выполните git remote add [сокращение] [url]
+git remote get-url origin  # получить URL-адрес удалённого репозитория
 git push –u origin master  # Отправляет наработки в удаленный репозиторий  git push [удал. сервер] [ветка]
 git push origin master     # отправить в удалённый репозиторий (с сокр. именем origin) данные своей ветки master
 git remote remove origin   # убрать привязку удалённого репозитория с сокр. именем origin
