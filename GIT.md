@@ -146,7 +146,7 @@ git remote remove origin         # убрать привязку удалённ�
 git remote rm origin             # удалить привязку удалённого репозитория
 git remote rename origin academy # переименуем origin в academy
 
-git push –u origin master  # Отправляет наработки в удаленный репозиторий  git push [удал. сервер] [ветка]
+git push –u origin master  # Отправляет наработки в удаленный репозиторий  git push [удал. сервер] [ветка] git push --set-upstream origin main
 git push origin master     # отправить в удалённый репозиторий (с сокр. именем origin) данные своей ветки master
 git remote show origin     # получить данные об удалённом репозитории с сокращенным именем origin
 git fetch origin           # Получить изменения с помощью fetch
