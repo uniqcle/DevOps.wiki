@@ -167,19 +167,15 @@ git remote set-url --delete origin https://github.com/uniqcle/html-academy.git  
 git remote remove origin         # убрать привязку удалённого репозитория с сокр. именем origin
 git remote rm origin             # удалить привязку удалённого репозитория
 git remote rename origin academy # переименуем origin в academy
+git remote show origin           # получить данные об удалённом репозитории 
 
 git push –u origin master  # Отправляет наработки в удаленный репозиторий  git push [удал. сервер] [ветка] git push --set-upstream origin main
-git push origin master     # отправить в удалённый репозиторий (с сокр. именем origin) данные своей ветки master
-git remote show origin     # получить данные об удалённом репозитории с сокращенным именем origin
-git fetch origin           # Получить изменения с помощью fetch
-git remote rename origin test   # Переименовывает origin в test
-git fetch origin           # скачать все ветки с удаленного репозитория (с сокр. именем origin), но не сливать со своими ветками
-# то же, но скачивается только указанная ветка
-git fetch origin master
-git checkout origin/github_branch  # посмотреть ветку, скачанную с удалённого репозитория (локальной редактируемой копии не создаётся! если нужно редактировать, придётся влить)
-git checkout --track origin/github_branch  # создать локальную ветку github_branch (данные взять из удалённого репозитория с сокр. именем origin, ветка github_branch) и переключиться на неё
+
 git pull origin                    # влить изменения с удалённого репозитория (все ветки)
 git pull origin master             # влить изменения с удалённого репозитория (только указанная ветка)
+
+git fetch origin           # скачать все ветки с удаленного репозитория, но не сливать  
+git fetch origin master   # то же, но скачивается только указанная ветка
 ```
 
 ### Work with Labels ###
@@ -207,21 +203,25 @@ git checkout -b new_branch           #Создает ветку и тут же �
 git checkout -b new-branch  5589877  #создать ветку new-branch, начинающуюся с коммита 5589877
 
 # переключение
+git switch master                    # переключиться
 git checkout f_3                     #Перейти в указанную ветку. Переключение между ветками. Переход на f_3
 git checkout b9533bb                 #переключиться на коммит с указанным хешем
 git checkout master                  #вернуться к последнему коммиту в указанной ветке
 git switch --detach origin/main      # переключение на удаленную ветку, если было сделано git fetch
 
-# операции с ветками
+# операции с ветками. Переименование/удаление/просмотр
 git branch -m [<старое-название-ветки>] <новое-название-ветки>  # переименование ветки
+git branch -m new_branch_name        #переименовать локально ТЕКУЩУЮ ветку в new_branch_name 
 git branch -d hotfix   #удалить ветку hotfix (если её изменения уже влиты в главную ветку)
-git branch --merged    #показать ветки, уже слитые с активной (их можно удалять)
-git branch --no-merged #показать ветки, не слитые с активной
-git branch -m old_branch_name new_branch_name  #переименовать локально ветку old_branch_name в new_branch_name
-git branch -m new_branch_name        #переименовать локально ТЕКУЩУЮ ветку в new_branch_name
+
+git branch --merged    # показать ветки, уже слитые с активной (их можно удалять)
+git branch --no-merged # показать ветки, не слитые с активной
 git push origin :old_branch_name new_branch_name  #применить переименование в удаленном репозитории
 git branch --unset-upstream          #завершить процесс переименования
-
+git checkout origin/github_branch   
+# посмотреть ветку, скачанную с удалённого репозитория (локальной редактируемой копии не создаётся! если нужно редактировать, придётся влить)
+git checkout --track origin/github_branch  
+# создать локальную ветку github_branch (данные взять из удалённого репозитория с сокр. именем origin, ветка github_branch) и переключиться на неё
 ```
 
 ### Merging ###
