@@ -206,23 +206,35 @@ git tag -d 'Ver1.0'                       #Удаление метки
 ### Branches ###
 
 ```php
-git branch             #Посмотреть какие ветки есть. Выводит список веток
-git branch –a          #показать все имеющиеся ветки (в т.ч. на удаленных репозиториях)
-git checkout -b new_f  #Создает ветку и тут же на нее переключается. new_f - название ветки
+# Просмотр веток
+git branch             # какие ветки есть. Выводит список веток
+git branch –a          # --all показать все имеющиеся ветки (в т.ч. на удаленных репозиториях)
+git branch -v          # список веток и последний коммит в каждой
+git branch -l          # --list локальные ветки по маске. git branch -l "task-*"
+git branch -r          # --remotes
+
+# создание ветки
+git switch --create new_branch       # альтернативный способ создания ветки и переход на нее -с
+git branch new_branch                #Создает ветку но не переключается на нее
+git checkout -b new_branch           #Создает ветку и тут же на нее переключается. new_f - название ветки
 git checkout -b new-branch  5589877  #создать ветку new-branch, начинающуюся с коммита 5589877
-git branch new_f2      #Создает ветку но не переключается на нее
-git branch -v          #Показать список веток и последний коммит в каждой
-git checkout f_3       #Перейти в указанную ветку. Переключение между ветками. Переход на f_3
-git checkout b9533bb   #переключиться на коммит с указанным хешем
-git checkout master    #вернуться к последнему коммиту в указанной ветке
-git merge hotfix       #влить в ветку, в которой находимся, данные из ветки hotfix
+
+# переключение
+git checkout f_3                     #Перейти в указанную ветку. Переключение между ветками. Переход на f_3
+git checkout b9533bb                 #переключиться на коммит с указанным хешем
+git checkout master                  #вернуться к последнему коммиту в указанной ветке
+git switch --detach origin/main      # переключение на удаленную ветку, если было сделано git fetch
+
+# операции с ветками
+git branch -m [<старое-название-ветки>] <новое-название-ветки>  # переименование ветки
 git branch -d hotfix   #удалить ветку hotfix (если её изменения уже влиты в главную ветку)
 git branch --merged    #показать ветки, уже слитые с активной (их можно удалять)
 git branch --no-merged #показать ветки, не слитые с активной
 git branch -m old_branch_name new_branch_name  #переименовать локально ветку old_branch_name в new_branch_name
-git branch -m new_branch_name  #переименовать локально ТЕКУЩУЮ ветку в new_branch_name
+git branch -m new_branch_name        #переименовать локально ТЕКУЩУЮ ветку в new_branch_name
 git push origin :old_branch_name new_branch_name  #применить переименование в удаленном репозитории
-git branch --unset-upstream    #завершить процесс переименования
+git branch --unset-upstream          #завершить процесс переименования
+
 ```
 
 ### Merging ###
