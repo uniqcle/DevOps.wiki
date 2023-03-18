@@ -1,4 +1,4 @@
-### git config
+### ```git config```
 
 ```php 
 git --version                              #Узнать последнюю версию
@@ -22,10 +22,10 @@ git config –-unset-all –-global user.email #Удаление определ�
 git init                                   #создать новый проект в текущей папке 
 git init folder-name                       #создать новый проект в указанной папке
 git config --list --global --show-origin   # путь до настроек --local --global --system
-git status --short                         # или сокращённо -s. выводит информацию о статусах файлов в укороченном формате.
+git status --short                         # -s о статусах файлов в укороченном формате
 ```
 
-### Ignoring Files ###
+### ignoring files
 
 ```php
 text.txt save as .gitignore -> добавление папок    
@@ -51,7 +51,7 @@ git clone git://github.com/schacon/grit.git  #клонировать удале�
 git clone git@github.com:nicothin/web-design.git foldername  #клонировать удаленный репозиторий в папку «foldername» Эта команда делает всё то же самое, что и предыдущая, только результирующий каталог будет назван foldername.
 ```
 
-### Indexing ###
+### ```git add``` in index
 
 ```php
 git add .                    #Добавление/индексирование всех файлов
@@ -128,7 +128,7 @@ git checkout -- text.txt   # отменить все изменения, вне�
 git checkout -- .
 ```
 
-### Making commit ###
+### ```git commit```
 
 ```php
 git commit -m "Name of commit"    # закоммитить отслеживаемые индексированные файлы. Коммит проиндексированных файлов
@@ -163,7 +163,7 @@ git commit 'Your message'
 git push -f origin master
 ```
 
-### Work with remote repo ###
+### ```git remote```
 
 ```php
 git remote                  # показывает какие репозитории уже настроены
@@ -202,7 +202,7 @@ git tag -a 'Ver1.0' -m "Ваш комментарий"  #Создание мет
 git tag -d 'Ver1.0'                       #Удаление метки
 ```
 
-### Branches ###
+### ```git branch```
 
 ```php
 # Просмотр веток
@@ -247,7 +247,7 @@ git mergetool         #Запуск утилиты, если есть конфл
 git rebase new_branch #Rebase – подтягивает последние изменения в ветке, с которой хотите мержить
 ```
 
-### History commits ###
+### ```git log```
 
 ```--oneline``` — выводит хэш в укороченном формате, ветку, в которой был сделан коммит, а также текст коммита. Это опция, пожалуй, наиболее используемая, так как позволяет уместить большее количество коммитов на одном экране.
 
