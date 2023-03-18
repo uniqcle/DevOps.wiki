@@ -17,6 +17,7 @@ git config –-list                          #Выдает список конф
 #Если что-то одно нужно показать 
 git config user.name                   
 git config user.email     
+git config --system init.defaultBranch master # изменения названия ветки по умолчанию
                  
 git config –-unset-all –-global user.email #Удаление определенной настройки 
 git init                                   #создать новый проект в текущей папке 
