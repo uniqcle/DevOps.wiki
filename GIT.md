@@ -1,4 +1,5 @@
-- [```git config```]()
+- [```git config```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-config)
+- [```.gitignore```]()
 
 ### ```git config```
 
@@ -27,7 +28,7 @@ git config --list --global --show-origin   # путь до настроек --lo
 git status --short                         # -s о статусах файлов в укороченном формате
 ```
 
-### ignoring files
+### ```.gitignore```
 
 ```php
 text.txt save as .gitignore -> добавление папок    
@@ -45,12 +46,11 @@ doc/*.txt                                #игнорировать doc/notes.txt
 doc/**/*.txt                             #игнорировать все .txt файлы в каталоге doc/ 
 ```
 
-### Cloning ###
+### ```git clone```
 
 ```php
 git clone git://github.com/schacon/grit.git  #клонировать удаленный репозиторий в одноименную папку
-
-git clone git@github.com:nicothin/web-design.git foldername  #клонировать удаленный репозиторий в папку «foldername» Эта команда делает всё то же самое, что и предыдущая, только результирующий каталог будет назван foldername.
+git clone git@github.com:nicothin/web-design.git foldername  # клонировать в папку «foldername» 
 ```
 
 ### ```git add``` in index
