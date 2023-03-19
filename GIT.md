@@ -212,7 +212,9 @@ git switch --detach origin/main      # переключение на удале�
 # операции с ветками. Переименование/удаление/просмотр
 git branch -m [<старое-название-ветки>] <новое-название-ветки>  # переименование ветки
 git branch -m new_branch_name        #переименовать локально ТЕКУЩУЮ ветку в new_branch_name 
-git branch -d hotfix   #удалить ветку hotfix (если её изменения уже влиты в главную ветку)
+git branch -d hotfix                 # --delete удалить ветку hotfix 
+git branch --delete --force hotfix   # удал. без слияния
+git push -d origin hotfix            # --delete удал. на удаленном репозитории
 
 git branch --merged    # показать ветки, уже слитые с активной (их можно удалять)
 git branch --no-merged # показать ветки, не слитые с активной
