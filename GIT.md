@@ -3,7 +3,7 @@
 - [```git clone```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-clone)
 - [```git add```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-add)
 - [```git commit```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-commit)
-- [```git remote```]()
+- [```git remote```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-remote)
 - [```git branch```]()
 - [```git merge```]()
 - [```git log```]()
