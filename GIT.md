@@ -1,7 +1,7 @@
 - [```git config```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-config)
 - [```.gitignore```](https://github.com/uniqcle/Web-Environment/wiki/GIT#gitignore)
 - [```git clone```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-clone)
-- [```git add```]()
+- [```git add```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-add)
 - [```git commit```]()
 - [```git remote```]()
 - [```git branch```]()
