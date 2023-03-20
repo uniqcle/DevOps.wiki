@@ -231,6 +231,11 @@ git checkout --track origin/github_branch
 ```php
 git merge develop                       #  Находясь в ветке main сливаем develop fast-forward (без коммита)
 git merge --no-ff develop -m "message"  # no-ff (с коммитом)
+# сжатие сливаемых коммитов и создает 1. мелкие коммиты актуальны только на момент работы или проверки, 
+# а после их нужно объединить в один.  
+# переносятся лишь сделанные изменения, и они сразу добавляются в индекс, 
+# чтобы мы смогли самостоятельно создать коммит.
+git merge develop --squash             
 
 git merge –-abort                       #Отмена слияние. Возращаем ветку до момента слияния
 git config --global merge.tool kdiff3   #Утилита с помощью которой мержим
