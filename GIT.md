@@ -226,15 +226,16 @@ git checkout --track origin/github_branch
 # создать локальную ветку github_branch (данные взять из удалённого репозитория с сокр. именем origin, ветка github_branch) и переключиться на неё
 ```
 
-### Merging ###
+### ```git merge```
 
 ```php
-git merge new_branch  #Слияние 2-х веток. Находясь в ветке master мержим ветку new_branch
-git merge –-abort     #Отмена слияние. Возращаем ветку до момента слияния
-git config --global merge.tool kdiff3  #Утилита с помощью которой мержим
-git merge master      #Мержим к себе ветку. master - имя ветки, которую мержим к себ
-git mergetool         #Запуск утилиты, если есть конфликты
-git rebase new_branch #Rebase – подтягивает последние изменения в ветке, с которой хотите мержить
+git merge develop                       #  Находясь в ветке main сливаем develop fast-forward (без коммита)
+git merge --no-ff develop -m "message"  # no-ff (с коммитом)
+
+git merge –-abort                       #Отмена слияние. Возращаем ветку до момента слияния
+git config --global merge.tool kdiff3   #Утилита с помощью которой мержим
+git mergetool                           #Запуск утилиты, если есть конфликты
+git rebase new_branch                   # подтягивает последние изменения в ветке, с которой хотите мержить
 ```
 
 ### ```git log```
