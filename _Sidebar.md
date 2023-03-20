@@ -24,22 +24,15 @@
 <details open> 
 <summary> GIT </summary> 
 
- * [```git config```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-config)
- * [Ignoring Files](https://github.com/uniqcle/Web-Environment/wiki/GIT#ignoring-files)
- * [Cloning](https://github.com/uniqcle/Web-Environment/wiki/GIT#cloning)
- * [Indexing](https://github.com/uniqcle/Web-Environment/wiki/GIT#indexing)
- * [Deleting file from index and rename](https://github.com/uniqcle/Web-Environment/wiki/GIT#deleting-file-from-index-and-rename)
- * [Deleting from Stage](https://github.com/uniqcle/Web-Environment/wiki/GIT#deleting-from-stage)
- * [Show changes](https://github.com/uniqcle/Web-Environment/wiki/GIT#show-changes)
- * [Cancelling changing](https://github.com/uniqcle/Web-Environment/wiki/GIT#cancelling-changing)
- * [Making commit](https://github.com/uniqcle/Web-Environment/wiki/GIT#making-commit)
- * [Cancel commits](https://github.com/uniqcle/Web-Environment/wiki/GIT#cancel-commits)
- * [Work with remote repo](https://github.com/uniqcle/Web-Environment/wiki/GIT#work-with-remote-repo)
- * [Work with Labels](https://github.com/uniqcle/Web-Environment/wiki/GIT#work-with-labels)
- * [Branches](https://github.com/uniqcle/Web-Environment/wiki/GIT#branches)
- * [Merging](https://github.com/uniqcle/Web-Environment/wiki/GIT#merging)
- * [History commits](https://github.com/uniqcle/Web-Environment/wiki/GIT#history-commits)
- * [General Commands](https://github.com/uniqcle/Web-Environment/wiki/GIT#general-commands)
+- [```git config```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-config)
+- [```.gitignore```](https://github.com/uniqcle/Web-Environment/wiki/GIT#gitignore)
+- [```git clone```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-clone)
+- [```git add```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-add)
+- [```git commit```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-commit)
+- [```git remote```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-remote)
+- [```git branch```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-branch)
+- [```git merge```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-merge)
+- [```git log```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-log)
 
 </details>
 
