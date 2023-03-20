@@ -5,7 +5,7 @@
 - [```git commit```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-commit)
 - [```git remote```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-remote)
 - [```git branch```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-branch)
-- [```git merge```]()
+- [```git merge```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-merge)
 - [```git log```]()
 
 ### ```git config```
