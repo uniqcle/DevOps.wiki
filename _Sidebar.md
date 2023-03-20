@@ -24,7 +24,7 @@
 <details open> 
 <summary> GIT </summary> 
 
- * [Install and Settings](https://github.com/uniqcle/Web-Environment/wiki/GIT#install-and-settings)
+ * [```git config```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-config)
  * [Ignoring Files](https://github.com/uniqcle/Web-Environment/wiki/GIT#ignoring-files)
  * [Cloning](https://github.com/uniqcle/Web-Environment/wiki/GIT#cloning)
  * [Indexing](https://github.com/uniqcle/Web-Environment/wiki/GIT#indexing)
