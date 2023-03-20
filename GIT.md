@@ -1,6 +1,12 @@
 - [```git config```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-config)
 - [```.gitignore```](https://github.com/uniqcle/Web-Environment/wiki/GIT#gitignore)
 - [```git clone```]()
+- [```git add```]()
+- [```git commit```]()
+- [```git remote```]()
+- [```git branch```]()
+- [```git merge```]()
+- [```git log```]()
 
 ### ```git config```
 
@@ -52,7 +58,7 @@ git clone git://github.com/schacon/grit.git  #клонировать удале�
 git clone git@github.com:nicothin/web-design.git foldername  # клонировать в папку «foldername» 
 ```
 
-### ```git add``` in index
+### ```git add```  
 
 ```php
 git add .                    #Добавление/индексирование всех файлов
