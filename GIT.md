@@ -253,7 +253,7 @@ git mergetool                           #Запуск утилиты, если �
 git rebase new_branch                   # подтягивает последние изменения в ветке, с которой хотите мержить
 ```
 
-<detail>
+<details>
 <summary>Решаем конфликт с помощью командной строки</summary>
 
 ### 1. Выполним слияние. 
@@ -306,7 +306,7 @@ git rebase new_branch                   # подтягивает последн�
 
 ```git push``` и удалем ветку ```git branch --delete conflict/command-line```
 
-</detail>
+</details>
 
 ### ```git log```
 
