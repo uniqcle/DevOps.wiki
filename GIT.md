@@ -248,6 +248,7 @@ git config --global merge.tool kdiff3   #Утилита с помощью кот
 git mergetool                           #Запуск утилиты, если есть конфликты
 git rebase new_branch                   # подтягивает последние изменения в ветке, с которой хотите мержить
 ```
+
 <detail>
 <summary>Решаем конфликт с помощью командной строки</summary>
 
