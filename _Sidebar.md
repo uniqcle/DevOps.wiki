@@ -1,4 +1,4 @@
-<details open> 
+<details> 
 <summary> Linux </summary> 
 
 * Basics
@@ -36,7 +36,7 @@
 
 </details>
 
-<details> 
+<details open> 
 <summary> Docker </summary>
 
 * [Install Docker on Ubuntu 18.04](https://github.com/uniqcle/Web-Environment/wiki/Docker#install-docker-on-ubuntu-1804)
