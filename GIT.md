@@ -33,6 +33,8 @@ git init                                   #создать новый проек
 git init folder-name                       #создать новый проект в указанной папке
 git config --list --global --show-origin   # путь до настроек --local --global --system
 git status --short                         # -s о статусах файлов в укороченном формате
+
+git config core.autocrlf true
 ```
 
 ### ```.gitignore```
