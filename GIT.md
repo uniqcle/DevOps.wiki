@@ -34,7 +34,7 @@ git init folder-name                       #создать новый проек
 git config --list --global --show-origin   # путь до настроек --local --global --system
 git status --short                         # -s о статусах файлов в укороченном формате
 
-git config core.autocrlf true
+git config --global core.autocrlf true
 ```
 
 ### ```.gitignore```
