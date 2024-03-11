@@ -18,7 +18,7 @@ mv file.txt ~/my-dir  // перемести файл или папку в дру
 ### Чтение
 
 ```js
-cat file.txt  // (от англ. concatenate and print, «объединить и распечатать») распечатай содержимое текстового файла file.txt.
+cat file.txt  // (от англ. concatenate and print) распечатай содержимое файла file.txt.
 ```
 
 ### Удаление
