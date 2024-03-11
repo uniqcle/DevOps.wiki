@@ -1,18 +1,30 @@
 ## Работа с файлами и папками
+
 ### Создание
 
 ```js
-touch index.html                      //(англ. ```touch```, «коснуться») создай файл ```index.html``` в текущей папке;
-touch index.html style.css script.js // если нужно создать сразу несколько файлов, можно напечатать их имена в одну строку через пробел;
-mkdir second-project                 // создай папку с именем second-project в текущей папке.
+touch index.html                      //создай файл 
+touch index.html style.css script.js // если нужно создать сразу несколько файлов
+mkdir second-project                 // создай папку 
 ```
 
 ### Копирование и перемещение
-cp file.txt ~/my-dir (от англ. copy, «копировать») — скопируй файл в другое место;
-mv file.txt ~/my-dir (от англ. move, «переместить») — перемести файл или папку в другое место.
-Чтение
-cat file.txt (от англ. concatenate and print, «объединить и распечатать») — распечатай содержимое текстового файла file.txt.
-Удаление
-rm about.html (от англ. remove, «удалить») — удали файл about.html;
-rmdir images (от англ. remove directory, «удалить директорию») — удали папку images;
-rm -r second-project (от англ. remove, «удалить» + recursive, «рекурсивный») — удали папку second-project и всё, что она содержит.
+
+```js
+cp file.txt ~/my-dir  // скопируй файл в другое место;
+mv file.txt ~/my-dir  // перемести файл или папку в другое место.
+```
+
+### Чтение
+
+```js
+cat file.txt  // (от англ. concatenate and print, «объединить и распечатать») распечатай содержимое текстового файла file.txt.
+```
+
+### Удаление
+
+```js
+rm about.html          // удали файл  
+rmdir images          // удали папку images;
+rm -r second-project // удали папку second-project и всё, что она содержит.
+```
