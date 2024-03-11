@@ -39,7 +39,7 @@ git init (от англ. initialize, «инициализировать») — �
 ### Синхронизация локального и удалённого репозиториев
 
 ```js
-git remote add origin https://github.com/YandexPracticum/first-project.git привяжи локальный репозиторий к удалённому с URL https://github.com/...;
+git remote add origin https://github.com/YandexPracticum/first-project.git привяжи локальный репо к удалённому с URL
 git remote -v             // (от англ. verbose, «подробный») проверь, что репозитории действительно связались;
 git push -u origin main  // в первый раз загрузи все коммиты из локального репо в удалённый с названием origin.
 git push                // загрузи коммиты в удалённый репо после того, как он был привязан с помощью флага -u.
