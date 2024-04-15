@@ -39,19 +39,8 @@
 <details open> 
 <summary> Docker </summary>
 
-* [Install Docker on Ubuntu 18.04](https://github.com/uniqcle/Web-Environment/wiki/Docker#install-docker-on-ubuntu-1804)
-* [How to use Docker Image](https://github.com/uniqcle/Web-Environment/wiki/Docker#how-to-use-docker-image)
-* [How to use Containers](https://github.com/uniqcle/Web-Environment/wiki/Docker#how-to-use-containers)
-* [How to use Demon Containers](https://github.com/uniqcle/Web-Environment/wiki/Docker#how-to-use-demon-containers)
-* [Mounting Volume Containers](https://github.com/uniqcle/Web-Environment/wiki/Docker#mounting)
-* [Creating images via commits](https://github.com/uniqcle/Web-Environment/wiki/Docker#creating-images-via-commits)
-* [Creating images via Dockerfile](https://github.com/uniqcle/Web-Environment/wiki/Docker#dockerfile)
-* [Dockerfile Commands](https://github.com/uniqcle/Web-Environment/wiki/Docker#dockerfile-commands)
-* [Docker Network](https://github.com/uniqcle/Web-Environment/wiki/Docker#docker-network)
-* [Push to hub](https://github.com/uniqcle/Web-Environment/wiki/Docker#push-to-hub)
-* [Docker Compose](https://github.com/uniqcle/Web-Environment/wiki/Docker#docker-compose)
-* [Yii2 Docker](https://github.com/uniqcle/Docker/tree/master/yii2)
-* [php + apache](https://github.com/uniqcle/Docker/wiki#php--apache)
+* [Install](https://github.com/uniqcle/Web-Environment/wiki/Docker-Install)
+* [Short commands](https://github.com/uniqcle/Web-Environment/wiki/Docker#)
 
 </details>
 
