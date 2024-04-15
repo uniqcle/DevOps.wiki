@@ -12,3 +12,17 @@ usermod -aG docker uniqcle
 id uniqcle              # просмотр групп
 su - uniqcle            # смена пользователя
 ```
+
+```
+systemctl status docker
+
+docker pull php:7.2-apache
+docker run -v c:\docker\:/var/www/html/ -p 80:80 php:7.2-apache
+
+# запуск БД
+docker run -p 3306:3306 -d --rm -e MYSQL_ROOT_PASSWORD="123" mysql
+
+docker run -it  --rm mysql mysql -hsome-mysql -uroot -p
+docker ps 
+docker inspect 0dc2dc49d58f  # IP 172.17.0.2 для дальнейших настроек cms
+```
