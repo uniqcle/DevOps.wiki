@@ -26,3 +26,5 @@ docker run -it  --rm mysql mysql -hsome-mysql -uroot -p
 docker ps 
 docker inspect 0dc2dc49d58f  # IP 172.17.0.2 для дальнейших настроек cms
 ```
+
+docker system prune -a --volumes # удаление всего вместе с volumes 
