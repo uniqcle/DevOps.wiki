@@ -50,3 +50,19 @@ export TEST_VAR=blabla  # добавление переменных
 
 docker exec -it umysql mysql -uroot -p    # входим
 ```
+
+### Volumes 
+
+```
+# host volumes 
+docker run -v /opt/mysql_data:/var/lib/mysql mysql 
+docker run -v /opt/app_conf:/etc/app/configs app
+
+# anonymous volumes
+docker run -v /var/lib/mysql mysql # на хосте /var/lib/docker/volumes/HASH/_data
+docker run -v /etc/app/configs app # на хосте /var/lib/docker/volumes/HASH/_data
+
+# named volumes 
+docker run -v mysql_data:/var/lib/mysql mysql # на хосте /var/lib/docker/volumes/mysql_data/_data
+docker run -v app_conf:/etc/app/configs app # на хосте /var/lib/docker/volumes/app_conf/_data
+```
