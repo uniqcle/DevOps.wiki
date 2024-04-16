@@ -65,4 +65,6 @@ docker run -v /etc/app/configs app # на хосте /var/lib/docker/volumes/HAS
 # named volumes 
 docker run -v mysql_data:/var/lib/mysql mysql # на хосте /var/lib/docker/volumes/mysql_data/_data
 docker run -v app_conf:/etc/app/configs app # на хосте /var/lib/docker/volumes/app_conf/_data
+
+docker volume ls
 ```
