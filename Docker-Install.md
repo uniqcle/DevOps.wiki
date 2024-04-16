@@ -24,6 +24,9 @@ docker run -v c:\docker\:/var/www/html/ -p 80:80 php:7.2-apache
 
 #nginx 
 docker run -v c:\docker\:/var/www/html/ -p 80:80 nginx
+docker run -d --name nginx2 -p 8080:80 nginx
+/usr/share/nginx/html
+echo "nginx 1" > test.html
 
 # запуск БД
 docker run -p 3306:3306 -d --rm -e MYSQL_ROOT_PASSWORD="123" mysql
