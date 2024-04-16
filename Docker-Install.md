@@ -1,6 +1,6 @@
-# Установка через скрипт 
+### Установка через скрипт 
 
-> https://docs.docker.com/engine/install/debian/
+> ```https://docs.docker.com/engine/install/debian/```
 
 ```
 curl -fsSL https://get.docker.com -o get-docker.sh
@@ -11,13 +11,19 @@ useradd -m -s /bin/bash uniqcle
 usermod -aG docker uniqcle
 id uniqcle              # просмотр групп
 su - uniqcle            # смена пользователя
-```
 
-```
 systemctl status docker
+```
 
+### Port Mapping Управление портами
+
+```
+# apache2
 docker pull php:7.2-apache
 docker run -v c:\docker\:/var/www/html/ -p 80:80 php:7.2-apache
+
+#nginx 
+docker run -v c:\docker\:/var/www/html/ -p 80:80 nginx
 
 # запуск БД
 docker run -p 3306:3306 -d --rm -e MYSQL_ROOT_PASSWORD="123" mysql
@@ -28,3 +34,5 @@ docker inspect 0dc2dc49d58f  # IP 172.17.0.2 для дальнейших нас�
 ```
 
 docker system prune -a --volumes # удаление всего вместе с volumes 
+
+### Environment Variables переменные
