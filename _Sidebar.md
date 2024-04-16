@@ -45,13 +45,6 @@
 </details>
 
 <details> 
-<summary> Libs </summary>
-
-* [Packages](https://github.com/uniqcle/Web-Environment/wiki/Packages)
-
-</details>
-
-<details> 
 <summary> Tools </summary>
 
 * [VSCode](https://github.com/uniqcle/Web-Environment/wiki/VSCode)
