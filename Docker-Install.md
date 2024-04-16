@@ -39,3 +39,14 @@ docker inspect 0dc2dc49d58f  # IP 172.17.0.2 для дальнейших нас�
 docker system prune -a --volumes # удаление всего вместе с volumes 
 
 ### Environment Variables переменные
+
+```
+docker run --name umysql -e MYSQL_ROOT_PASSWORD=123 -d mysql
+docker exec -it <containerID> /bin/bash
+mysql -u root -p
+
+env  # просмотр переменных
+export TEST_VAR=blabla  # добавление переменных
+
+docker exec -it umysql mysql -uroot -p    # входим
+```
