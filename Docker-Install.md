@@ -54,6 +54,8 @@ docker exec -it umysql mysql -uroot -p    # входим
 ### Volumes 
 
 ```
+docker volume ls
+
 # host volumes 
 docker run -v /opt/mysql_data:/var/lib/mysql mysql 
 docker run -v /opt/app_conf:/etc/app/configs app
@@ -66,5 +68,6 @@ docker run -v /etc/app/configs app # на хосте /var/lib/docker/volumes/HAS
 docker run -v mysql_data:/var/lib/mysql mysql # на хосте /var/lib/docker/volumes/mysql_data/_data
 docker run -v app_conf:/etc/app/configs app # на хосте /var/lib/docker/volumes/app_conf/_data
 
-docker volume ls
+#nginx 
+docker run --name web -p 80:80 -d -v c:\docker\:/usr/share/nginx/html nginx
 ```
