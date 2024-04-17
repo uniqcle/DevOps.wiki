@@ -3,14 +3,13 @@ ip a # посмотреть сетевые интерфейсы и IP адрес
 docker network ls                                # типы сетей в docker
 ```
 
-### Bridge
+### Тип сети Bridge ```--driver bridge```
 
-Контейнеры имеют доступ наружу. Возможно сетевое взаимодействие между контейнерами
+тип сети по умолч. 172.17.0.1/16 Контейнеры имеют доступ наружу. Возможно сетевое взаимодействие между контейнерами по ip-адресам, но не по именам (аналог DNS). 
 
 ```
---drive bridge                              # тип сети по умолч. 172.17.0.1/16
-docker network create --drive bridge MyName
-docker run --net MyName nginx
+docker network create --driver bridge MyName      # создали сеть
+docker run --net MyName nginx                     # запустили контейнер в сети
 ```
 
 ### Host
