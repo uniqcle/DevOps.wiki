@@ -69,6 +69,12 @@ docker inspect --format='{{.State.Running}}' [ContainerNameDemon] # Информ
 ## Mounting Volume Containers ##
 Host Data Volumes (Примонтированные директории хоста)
 
+```
+docker volume ls
+docker volume create infos  # создаем volume
+docker volume rm <volume>
+```
+
 Как процессу, запущенному внутри контейнера, получить доступ к файлам хост машины
 ```php
 echo Hello! > hello           # Создаем файл 
