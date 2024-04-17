@@ -29,7 +29,8 @@ docker network create --driver null TestHost # Error response from daemon: only 
 docker run nginx --network=none        # запуск образа с типом сети none
 ```
 
-### Тип сети ```macvlan``` и ```ipvlan```
+<details>
+<summary> Тип сети macvlan  и  ipvlan </summary>
 
 ```
 macvlan
@@ -44,6 +45,8 @@ ipvlan
 Докер контейнер 2 eth0: 172.16.10.32
 mac адреса у всех одинаковые
 ```
+
+</summary>
 
 ### создаем/просматриваем/удаляем своей сети
 
