@@ -25,7 +25,7 @@ docker run nginx --network=host        # запуск образа с типом
 Никак не подключается к контейнеру извне. Нет IP. Не сможет подключиться и локально. Но можем зайти на него и запустить к-л программы. Не может быть больше одной сети с типом null.
 
 ```
-docker network create --driver null TestHost # Error response from daemon: only one instance of "null" network is allowed
+docker network create --driver null TestHost # Error response from daemon: only one instance of "null" network 
 docker run nginx --network=none        # запуск образа с типом сети none
 ```
 
@@ -53,7 +53,7 @@ docker network create --driver host myNetHost    # должен быть тол�
 docker network create --driver null myNetNull    # должен быть только 1 null
 docker network inspect myNet                     # узнать что-то о сети
 
-# создаем свою сеть 
+# создаем свою сеть со своим ip
 docker network create -d bridge --subnet 192.168.10.0/24 --gateway 192.168.10.1 myNet192
 
 # удаление
@@ -61,10 +61,7 @@ docker network rm myNet myNet192
 ```
 
 
-
-
-<details>
-<summary> Пример работы с сетью </summary>
+### Пример работы с сетью  
 
 > Создали сеть 
 
@@ -132,4 +129,4 @@ docker inspect container3 # Используем "NetworkID": "9fce37...
 docker network disconnect 9fce37...  container3 
 ```
 
-</details>
+ 
