@@ -1,21 +1,33 @@
 ### Bridge
+
+Контейнеры имеют доступ наружу. Возможно сетевое взаимодействие между контейнерами
+
 ```
+--drive bridge                              # тип сети по умолч. 172.17.0.1/16
 docker network create --drive bridge MyName
 docker run --net MyName nginx
 ```
 
 ### Host
+
+когда контейнеры создаются, они получают ip адрес хоста. Соответственно, чтобы подключиться, нужно просто указать ip адрес хоста и порт. Сетевое устройство хоста переносится в контейнер
+
 ```
---drive host 
+--drive host  
+docker run nginx --network=host # запуск сети с типом host
 ```
 
 ### None
+
+Никак не подключается к контейнеру извне. Нет IP. Не сможет подключиться и локально. Но можем зайти на него и запустить к-л программы. 
+
 ```
 --drive none 
+docker run nginx --network=none
 ```
 
 ```
-ip a
+ip a # посмотреть сетевые интерфейсы и IP адреса им присвоенные
 docker network ls                                # типы сетей в docker
 docker network create myNet                      # по умолч. создает с драйвером bridge
 docker network create --driver host myNetHost    # должен быть только 1 host
@@ -32,10 +44,7 @@ docker network rm myNet myNet192
 
 ## Docker Network ## 
 ```php
-docker network ls          # Смотрим какие сети докер есть
-# none - взаимодействие с другими контейнерами невозможно, когда хотим изолировать сетевое взаимодействие
-# host - когда сетевое устройство хоста переносится в контейнер
-# bridge - по умолч., возможно сетевое взаимодействие между контейнерами
+
 docker run -it --rm --name one ubuntu:latest # Запускаем 1-й контейнер
 ifconfig                                     # Узнаем ip
 apt-get update && apt-get install iproute2 net-tools inetutils-ping netcat -y # Если ifconfig сразу не заработает
@@ -44,6 +53,7 @@ docker run -it --rm --name two ubuntu:latest # Запускаем 2-й конт�
 nc -l -p 12345                               # На 2-м контейнере создаем подключение на порту 12345 и слушаем входящий
 nc 172.17.0.3 12345                          # В первом 1-м контейнере подключаемся ко 2-му
 ```
+
 Создание своей сети
 ```php
 docker network create customname                    # Создаем свою собственную сеть
