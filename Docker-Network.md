@@ -1,3 +1,8 @@
+```
+ip a # посмотреть сетевые интерфейсы и IP адреса им присвоенные
+docker network ls                                # типы сетей в docker
+```
+
 ### Bridge
 
 Контейнеры имеют доступ наружу. Возможно сетевое взаимодействие между контейнерами
@@ -26,9 +31,9 @@ docker run nginx --network=host # запуск сети с типом host
 docker run nginx --network=none
 ```
 
+### Создание своей сети
+
 ```
-ip a # посмотреть сетевые интерфейсы и IP адреса им присвоенные
-docker network ls                                # типы сетей в docker
 docker network create myNet                      # по умолч. создает с драйвером bridge
 docker network create --driver host myNetHost    # должен быть только 1 host
 docker network create --driver null myNetNull    # должен быть только 1 null
