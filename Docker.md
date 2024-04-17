@@ -66,43 +66,6 @@ docker inspect [ContainerID]               # Вся информация по к
 docker inspert [ContainerID] | grep MacAddress # Фильтрация инфы, но работает команда на Ubuntu (не под Windows)   
 docker inspect --format='{{.State.Running}}' [ContainerNameDemon] # Информация по определенному формату
 ```
-## Mounting Volume Containers ##
-Host Data Volumes (Примонтированные директории хоста)
-
-```
-docker volume ls
-docker volume create infos  # создаем volume
-docker volume rm <volume>
-```
-
-Как процессу, запущенному внутри контейнера, получить доступ к файлам хост машины
-```php
-echo Hello! > hello           # Создаем файл 
-# Монтируем в данном случае всю директорию, в кот. работаем. 
-# -v Опция монтирования директории хоста
-#До :  директория, которую монтируем, после : точка монтирования внутри контейнера
-docker run -it --rm -v $(pwd):/home   ubuntu
-docker run -it --rm -v /home:/home ubuntu:14.04 # Первый аргумент – откуда происходит монтирование, второй – куда. В приведенном примере директория /home доступна из контейнера.
-```
-Data Volume (Файловая система 1го запущенного контейнера. Данные не сохраняются)
-```php
-docker run -v /srv -it --rm ubuntu  # Для каждого контейнера создается свой Data Volume
-```
-Dedicated Data Volume Containers (Можно подключаться из др. контейнеров)
-```php
-# Сначала создаем Data Volume Container, с данными которыми мы работаем, в отличие от run он не стартует
-docker create -v /srv --name store ubuntu 
-# Запускаем новый контейнер и получаем доступ к томам, хранящимся в контейнере store, используя ключ --volumes-from
-docker run -it --rm --volumes-from store ubuntu  
-# Работаем с этим томом. 
-echo 'testing' > /srv/message
-# Запускать новый контейнер и заходить на этот том, там данные сохраняются
-```
-Docker никогда не удаляет data volumes, даже если контейнеры, которые их создали, удалены.
-```php
-docker volume ls -qf dangling=true                     # Для того чтобы посмотреть список осиротевших томов 
-docker volume rm $(docker volume ls -qf dangling=true) # Для удаления таких томов 
-```
 
 
 ## Creating Images via Commits ##
