@@ -12,25 +12,23 @@ docker network create --driver bridge MyName      # создали сеть
 docker run --net MyName nginx                     # запустили контейнер в сети
 ```
 
-### Host
+### Тип сети Host ```--drive host```
 
 когда контейнеры создаются, они получают ip адрес хоста. Соответственно, чтобы подключиться, нужно просто указать ip адрес хоста и порт. Сетевое устройство хоста переносится в контейнер
 
 ```
---drive host  
-docker run nginx --network=host # запуск сети с типом host
+docker run nginx --network=host        # запуск образа с типом сети host
 ```
 
-### None
+### Тип сети None ```--drive none```
 
 Никак не подключается к контейнеру извне. Нет IP. Не сможет подключиться и локально. Но можем зайти на него и запустить к-л программы. 
 
 ```
---drive none 
-docker run nginx --network=none
+docker run nginx --network=none        # запуск образа с типом сети none
 ```
 
-### Создание своей сети
+### создаем/просматриваем/удаляем своей сети
 
 ```
 docker network create myNet                      # по умолч. создает с драйвером bridge
