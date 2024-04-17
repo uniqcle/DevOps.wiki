@@ -61,23 +61,75 @@ docker network rm myNet myNet192
 ```
 
 
-## Docker Network ## 
-```php
 
-docker run -it --rm --name one ubuntu:latest # Запускаем 1-й контейнер
-ifconfig                                     # Узнаем ip
-apt-get update && apt-get install iproute2 net-tools inetutils-ping netcat -y # Если ifconfig сразу не заработает
-ip route                                     # Узнаем ip маршрутизатора
-docker run -it --rm --name two ubuntu:latest # Запускаем 2-й контейнер
-nc -l -p 12345                               # На 2-м контейнере создаем подключение на порту 12345 и слушаем входящий
-nc 172.17.0.3 12345                          # В первом 1-м контейнере подключаемся ко 2-му
+
+<details>
+<summary> Пример работы с сетью </summary>
+
+> Создали сеть 
+
+```
+docker network create --driver bridge Test3
 ```
 
-Создание своей сети
-```php
-docker network create customname                    # Создаем свою собственную сеть
-docker network inspect customname | more            # Анализируем параметры сети
-docker run -it --name one --rm --network=customname [container image] # Создаем 1 контейнер и подключаем его к сети customname
-docker run -it --name two --rm --network=customname [container image] # Создаем 2 контейнер и подключаем его к сети customname
-ping two                                            # Обращаемся из 1го контейнеру ко 2-му
+> Просмотр инфо о сети
+
 ```
+docker network ls
+docker network inspect <Имя сети или ID>
+```
+ip адрес сети
+```
+"Config": [
+                {
+                    "Subnet": "172.20.0.0/16",
+                    "Gateway": "172.20.0.1"
+                }
+            ]
+```
+
+> Создаем свою сеть, со своими ip адресами, где ```Current``` имя сети 
+
+```
+docker network create -d bridge --subnet 192.168.10.0/24 --gateway 192.168.10.1 Current
+```
+
+> Создаем контейнеры в сети по дефолту
+
+```
+# ставим утилиту для анализа сетей в сети по дефолту. 
+docker run --rm -it --name container1  nicolaka/netshoot /bin/bash
+docker run --rm -it --name container2  nicolaka/netshoot /bin/bash
+
+# узнаем ip контейнеров
+ip a
+
+# ping по ip друг друга
+172.17.0.4
+```
+
+> Создаем сеть и контейнеры в этой же сети
+
+```
+docker network create Test
+docker run --rm -it --name container1 --net Test nicolaka/netshoot /bin/bash #172.22.0.2
+docker run --rm -it --name container2 --net Test nicolaka/netshoot /bin/bash #172.22.0.3
+ping container1
+ping container2 
+```
+
+> Создаем 3й контейнер в другой сети и переносим его в сеть Test
+
+```
+docker run --rm -it --name container3 nicolaka/netshoot /bin/bash  # 172.17.0.2
+docker network connect Test container3 # теперь в container3 172.22.0.4
+```
+
+> Отключаемся от старой сети container3
+
+```
+docker inspect container3 # Используем "NetworkID": "9fce37... 
+docker network disconnect 9fce37...  container3 
+```
+
+</details>
