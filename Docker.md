@@ -12,15 +12,7 @@ docker tag [container image] uniqcle/[container image]:[version]
 docker push uniqcle/ubuntu:v3   # Пушим в репозиторий
 ```
 
-## Docker Compose 
-```php
-docker-compose build   # Собрать контейнеры на основе Dockerfile
-docker-compose build --no-cache
-docker-compose up      # Поднять контейнеры в интерактивном режиме
-docker-compose up -d   # Поднять контейнеры в режиме демона
-docker-compose down    # "Убить" контейнеры
-docker system prune -a # Удаление кэша
-```
+
 ## Hello world
 Создаем папку, запускаем в ней
 ```docker run hello-world```
