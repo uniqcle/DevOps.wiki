@@ -1,6 +1,6 @@
  
 
-## Dockerfile Commands  
+### Dockerfile Commands  
 
 ```php
 CMD /bin/bash              # Параметры которые используются при запуске
@@ -58,6 +58,7 @@ docker run --rm -d --name containera -p 80:80 -v c:\docker\files\:/var/www/html 
 
 </details>
 
+### Сборка
 
 ```
 docker build -t myimage:v01 .              # устанавливаем с версией
@@ -77,7 +78,8 @@ docker rmi mydocker:v01 # удаление
 
 
 
-## Docker Compose 
+### Docker Compose
+ 
 ```php
 docker-compose build   # Собрать контейнеры на основе Dockerfile
 docker-compose build --no-cache
