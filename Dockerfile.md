@@ -11,7 +11,7 @@ ENV JAVA_HOME /var/lib/jvm # Создает переменные среды ок
 USER uniqcle               # Если нужно выполнять от имени пользователя
 VOLUME /opt/project        # Подмонтирует к-л директории
 ADD temp.txt /home         # Добавляет temp.txt в папку /home
-COPY temp.txt /home        # ADD и COPY Делают практически одно и тоже. temp.txt должен находиться в той же папке что и Dockerfile
+COPY temp.txt /home        # ADD и COPY практически одно и тоже. temp.txt должен находиться в той же папке что и Dockerfile
 ONBUILD ADD . /app/src     # добавляет тригеры на image
 ```
 В Dockerfile избегайте команд  apt-get upgrade и  apt-get dist-upgrade, оптимальный синтаксис команды для установки пакетов выглядит так:
