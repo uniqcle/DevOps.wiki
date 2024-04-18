@@ -24,6 +24,59 @@ RUN apt-get update && apt-get install -y \
     subversion
 ```
 
+
+<details>
+<summary> nginx dockerfile </summary>
+
+```
+FROM ubuntu:22.04
+LABEL author=uniqcle
+RUN apt-get update
+RUN apt-get install nginx -y
+EXPOSE 80
+EXPOSE 443/tcp
+CMD ["nginx", "-g", "daemon off;"]  
+```
+
+</details>
+
+<details>
+<summary> apache2 dockerfile </summary> 
+
+```
+FROM ubuntu:22.04
+LABEL author=uniqcle
+RUN apt-get update
+RUN apt-get install apache2 -y
+EXPOSE 80
+CMD ["apache2ctl", "-D", "FOREGROUND"]
+```
+
+```
+docker run --rm -d --name containera -p 80:80 -v c:\docker\files\:/var/www/html imagea:v1
+```
+
+</details>
+
+
+```
+docker build -t myimage:v01 .              # устанавливаем с версией
+docker build .                       # устанавливаем без версии
+docker tag <image id> mydocker:v01   # потом устанавливаем название image
+
+docker images                        # просмотр всех образов
+docker image inspect mydocker:v01
+
+docker run --rm --name mydocker_container mydocker:v01 # запуск image -d
+docker run -it --rm --name myimageit myimage:v01 /bin/bash  # запуск в it режиме
+
+docker rmi mydocker:v01 # удаление
+```
+
+
+
+
+
 ## Docker Compose 
 ```php
 docker-compose build   # Собрать контейнеры на основе Dockerfile
