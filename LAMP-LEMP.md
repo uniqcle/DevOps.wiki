@@ -154,12 +154,41 @@ rewrite
 ```
 
  
+### Nginx 
 
+Основные команды
 
+```
+systemctl start nginx        # Запуск 
+systemctl stop nginx         # Отключение 
+systemctl restart nginx      # Перезапуск 
+systemctl reload nginx       # Перезагрузка 
+systemctl status nginx       # Проверка состояния службы 
+sudo nginx -t                # Тестирование конфигурации 
 
+systemctl enable nginx       # добавим программу в автозагрузку
+systemctl is-enabled nginx   # проверим его наличие в автозагрузке
 
-### Local settings website LEMP
-```php
+service php7.4-fpm restart Перезагружаем сервис php-fpm, чтобы он мог перечитать файлы конфигураций
+service php7.4-fpm status 
+```
+
+### Установка
+
+```
+apt-get install nginx
+aptitude install nginx
+
+### настройки ```/etc/nginx/sites-available```
+
+```
+root /home/projects;
+```
+
+<details>
+<summary> если необходимы файлы настроек отдельным файлом
+
+```
 sudo su                       # Переходим в режим супер пользователя
 cd  /var/www                  # Переходим в папку var/www   там лежат сайты
 mkdir  test-lemp.local        # Создаем папку с сайтом
@@ -174,6 +203,77 @@ nginx -t                      # Проверяем настройки на ва�
 ln –s /etc/nginx/sites-available/test-lemp.local  /etc/nginx/sites-enabled/test-lemp.local/
 Service nginx restart        # Далее необходимо перезагрузить вебсервер
 ```
+
+</details>
+
+###  настройки ```fpm```
+
+> 1 шаг. устанавливаем, если не установлено
+
+```
+aptitude search php | grep fpm
+aptitude install php8.2-fpm
+```
+
+>  проверяем запущен ли 
+
+```
+/etc/init.d/php8.2-fpm status  # systemctl status php8.2-fpm
+```
+
+### 2 шаг. Связываем ```fpm``` с ```nginx```
+
+> ```/etc/nginx/nginx.conf```
+
+```
+try_files $uri/ @rewrite; 
+
+location @rewrite{
+ rewrite ^/(.*)$ /index.php?_url=/$1;
+}
+
+location ~ \.php$ {
+   include snippets/fastcgi-php.conf;
+   fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+}
+```
+
+
+< details>
+<summary> файл конфигурации nginx </summary> 
+
+```
+server
+        {
+        listen 80;
+    	  server_name sampledomain.ru www.sampledomain.ru;
+          charset utf-8;
+          root /home/sampledomain.ru;
+          index index.php index.html index.htm;
+
+    # Static content
+        	location ~* ^.+.(jpg|jpeg|gif|png|css|zip|tgz|gz|rar|bz2|doc|xls|exe|pdf|ppt|txt|tar|mid|midi|wav|mp3|bmp|flv|rtf|js|swf|iso)$ {
+          root /home/sampledomain.ru;
+                   }
+
+        location ~ \.php$
+          {
+            include fastcgi.conf;
+            fastcgi_intercept_errors on;
+            try_files $uri =404;
+            fastcgi_pass unix:/var/run/php/php8.2-fpm.sock;
+          }
+
+      location / {
+          try_files $uri $uri/ /index.php?q=$uri$args;
+      }
+    }
+```
+
+</details>
+
+
+
 
 
 ### установка ```mysql```
