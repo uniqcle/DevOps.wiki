@@ -35,7 +35,7 @@ docker-compose logs mysql                   # просмотр ошибок mysq
 docker-compose restart nginx                # перезапуск контейнера nginx
 ```
 
-### Заходим в контейнер nginx и копируем дефолтные настройки в наши настройки. 
+### 2. Заходим в контейнер nginx и копируем дефолтные настройки в наши настройки. 
 
 ```
 docker-compose exec nginx bash
@@ -97,7 +97,7 @@ server {
 
 </details>
 
-# 3. Создаем php файлы
+### 3. Создаем php файлы
 
 > ```src/index.php```
 
