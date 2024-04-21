@@ -178,6 +178,7 @@ service php7.4-fpm status
 ```
 apt-get install nginx
 aptitude install nginx
+```
 
 ### настройки ```/etc/nginx/sites-available```
 
@@ -186,7 +187,7 @@ root /home/projects;
 ```
 
 <details>
-<summary> если необходимы файлы настроек отдельным файлом
+<summary> если необходимы файлы настроек отдельным файлом </summary>
 
 ```
 sudo su                       # Переходим в режим супер пользователя
