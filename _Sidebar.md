@@ -4,11 +4,6 @@
 * Basics
   - [Directories](https://github.com/uniqcle/Web-Environment/wiki/Linux#directories)
   - [Files](https://github.com/uniqcle/Web-Environment/wiki/Linux#files)
-  - [Terminal](https://github.com/uniqcle/Web-Environment/wiki/Linux#terminal)
-  - [Server](https://github.com/uniqcle/Web-Environment/wiki/Linux#server)
-  - [Vim](https://github.com/uniqcle/Web-Environment/wiki/Linux#vim)  
-* Programming
-  - [Basics](https://github.com/uniqcle/Web-Environment/wiki/Linux#basic-bash)
 * [LAMP/LEMP](https://github.com/uniqcle/Web-Environment/wiki/LAMP-LEMP)
 * [Vagrant](https://github.com/uniqcle/Web-Environment/wiki/Linux#vagrant)
 * [Sphinx](https://github.com/uniqcle/Web-Environment/wiki/Linux#sphinx)
