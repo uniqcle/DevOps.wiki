@@ -46,30 +46,92 @@ php8.2-xdebug
 /etc/php/8.2/cli/conf.d      # если запускаем php через консоль
 ```
 
+### ```Apache2```
 
+Основные команды
 
+```
+service apache2 stop             # Остановка вебсервера Apache
+service apache2 start            # Запуск вебсервера Apache
 
-
-### Installing LEMP
-Установка nginx, php, mysql в ОС Linux
-```php
- 
-sudo apt-get update                    # Сначала обновляем репозиториии
-sudo apt-get install nginx              
-nginx –v                                
-sudo apt-get install mysql-server      #Устанавливаем mysql. Пароль root
-sudo apt-get install php7.0 php7.0-fpm php-mysql   #Устанавливаем php
-
-#Если возникают проблемы с установкой, используем команды (иначе пропускаем):
-sudo apt-add-repository ppa:ondrej/php
-sudo apt-get update
-sudo apt-get install php7.0 php7.0-fpm
-service php7.0-fpm status             # Проверка установки пакета php-fpm
+/etc/init.d/apache2 start     # systemctl start apache2
+/etc/init.d/apache2 stop      # systemctl stop apache2
+/etc/init.d/apache2 status    # systemctl status apache2
+/etc/init.d/apache2 restart   # systemctl restart apache2
 ```
 
-## Settings LAMP/LEMP
+### 1. Устанавливаем ```apache2```
 
-### Local settings website LAMP
+```
+aptitude install apache2 libapache2-mod-php8.2
+
+/var/www/html/index.html
+```
+
+# 2. Меняем права при необходимости
+
+```
+ls -la
+chmod 777 *
+```
+
+### Настройки ```etc/apache2```
+
+ 
+### 1. шаг правим ```DocumentRoot /home/projects``` в ```000-default.conf```
+
+```
+etc/apache2/sites-available/ 
+```
+
+### 2. шаг Добавляем директиву в ```apache2.conf```
+
+```
+ <Directory /home/projects>
+ 	Options Indexes FollowSymLinks
+ 	AllowOverride None
+ 	Require all granted
+ </Directory>
+```
+
+### 3. шаг Перезагрузка
+
+```
+/etc/init.d/apache2 restart   # systemctl restart apache2
+```
+
+### 4. шаг Редирект запросов на ```index.php```  (если отсутствует файл/папка)
+
+в корне ```/home/projects``` создаем ```.htaccess```
+
+```
+RewriteEngine on
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.php?path=$1 [L]
+```
+
+Также в ```/etc/apache2/apache2.conf``` меняем с ```AllowOverride None``` на ```AllowOverride All```
+
+```
+ <Directory /home/projects>
+ 	Options Indexes FollowSymLinks
+ 	AllowOverride All
+ 	Require all granted
+ </Directory>
+```
+
+### Включаем модуль ```rewrite```
+
+```
+a2enmod
+rewrite
+```
+
+ 
+
+<details>
+<summary> local settings website LAMP </summary>
 
 ```php
 sudo su                         # Переходим в режим супер пользователя
@@ -90,6 +152,9 @@ nano /etc/hosts                # Теперь необходимо сайт вк
 # Также не забыть правки в файле hosts C:\Windows\System32\drivers\etc\  
 # Все! В браузере вводим test-lamp.local/
 ```
+
+</details>
+
 
 ### Local settings website LEMP
 ```php
