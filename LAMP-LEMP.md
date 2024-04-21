@@ -68,7 +68,7 @@ aptitude install apache2 libapache2-mod-php8.2
 /var/www/html/index.html
 ```
 
-# 2. Меняем права при необходимости
+### 2. Меняем права при необходимости
 
 ```
 ls -la
