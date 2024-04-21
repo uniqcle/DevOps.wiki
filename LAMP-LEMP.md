@@ -81,10 +81,35 @@ chmod 777 *
 > 1. шаг правим ```DocumentRoot /home/projects``` в ```000-default.conf```
 
 ```
-etc/apache2/sites-available/ 
+/etc/apache2/sites-available/ 
 ```
 
->  2. шаг Добавляем директиву в ```apache2.conf```
+<details>
+<summary> Если нужно создать отдельный файл настроек сайта </summary>
+
+```php
+sudo su                         # Переходим в режим супер пользователя
+cd  /var/www                    # Переходим в папку var/www   там лежат сайты
+mkdir  test-lamp.local          # Создаем папку с сайтом
+nano index.php                  # Создаем файл index.php
+cd  /etc/apache2/sites-available/  # Переходим к конфигурационным файлам, где апач их хранит
+cp 000-default.conf  test-lamp.local.conf  # Копируем конфигурационный файл по умолч. 000-default.conf  в файл [имя сайта].conf
+
+# Редактирование конфигурационного файла. 
+# Server Name test-lamp.local   
+# DocumentRoot  /var/www/test-lamp.local
+nano test-lamp.local.conf 
+
+a2ensite test-lamp.local       # Теперь необходимо сайт включить. Есть сайты доступные sites-available, а есть активированные (включенные)sites-enabled
+
+nano /etc/hosts                # Теперь необходимо сайт включить в службе ДНС
+# Также не забыть правки в файле hosts C:\Windows\System32\drivers\etc\  
+# Все! В браузере вводим test-lamp.local/
+```
+
+</details>
+
+>  2. шаг Добавляем директиву в ```/etc/apache2/apache2.conf```
 
 ```
  <Directory /home/projects>
@@ -130,30 +155,7 @@ rewrite
 
  
 
-<details>
-<summary> local settings website LAMP </summary>
 
-```php
-sudo su                         # Переходим в режим супер пользователя
-cd  /var/www                    # Переходим в папку var/www   там лежат сайты
-mkdir  test-lamp.local          # Создаем папку с сайтом
-nano index.php                  # Создаем файл index.php
-cd  /etc/apache2/sites-available/  # Переходим к конфигурационным файлам, где апач их хранит
-cp 000-default.conf  test-lamp.local.conf  # Копируем конфигурационный файл по умолч. 000-default.conf  в файл [имя сайта].conf
-
-# Редактирование конфигурационного файла. 
-# Server Name test-lamp.local   
-# DocumentRoot  /var/www/test-lamp.local
-nano test-lamp.local.conf 
-
-a2ensite test-lamp.local       # Теперь необходимо сайт включить. Есть сайты доступные sites-available, а есть активированные (включенные)sites-enabled
-
-nano /etc/hosts                # Теперь необходимо сайт включить в службе ДНС
-# Также не забыть правки в файле hosts C:\Windows\System32\drivers\etc\  
-# Все! В браузере вводим test-lamp.local/
-```
-
-</details>
 
 
 ### Local settings website LEMP
