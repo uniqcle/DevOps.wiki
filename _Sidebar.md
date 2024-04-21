@@ -21,7 +21,7 @@
 
 </details>
 
-<details open> 
+<details> 
 <summary> GIT </summary> 
 
 - [```git config```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-config)
