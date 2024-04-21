@@ -33,7 +33,7 @@ docker-compose logs mysql                   # просмотр ошибок mysq
 docker-compose restart nginx                # перезапуск контейнера nginx
 ```
 
-<details
+<details>
 <summary> config nginx by default </summary>
 
 Заходим в ```docker-compose exec nginx bash```
