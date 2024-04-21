@@ -78,13 +78,13 @@ chmod 777 *
 ### Настройки ```etc/apache2```
 
  
-### 1. шаг правим ```DocumentRoot /home/projects``` в ```000-default.conf```
+> 1. шаг правим ```DocumentRoot /home/projects``` в ```000-default.conf```
 
 ```
 etc/apache2/sites-available/ 
 ```
 
-### 2. шаг Добавляем директиву в ```apache2.conf```
+>  2. шаг Добавляем директиву в ```apache2.conf```
 
 ```
  <Directory /home/projects>
@@ -94,13 +94,13 @@ etc/apache2/sites-available/
  </Directory>
 ```
 
-### 3. шаг Перезагрузка
+> 3. шаг Перезагрузка
 
 ```
 /etc/init.d/apache2 restart   # systemctl restart apache2
 ```
 
-### 4. шаг Редирект запросов на ```index.php```  (если отсутствует файл/папка)
+>  4. шаг Редирект запросов на ```index.php```  (если отсутствует файл/папка)
 
 в корне ```/home/projects``` создаем ```.htaccess```
 
@@ -121,7 +121,7 @@ RewriteRule . index.php?path=$1 [L]
  </Directory>
 ```
 
-### Включаем модуль ```rewrite```
+>  Включаем модуль ```rewrite```
 
 ```
 a2enmod
