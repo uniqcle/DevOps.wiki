@@ -240,7 +240,7 @@ location ~ \.php$ {
 ```
 
 
-< details>
+<details>
 <summary> файл конфигурации nginx </summary> 
 
 ```
