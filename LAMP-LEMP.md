@@ -1,18 +1,54 @@
-### Installing LAMP  
- 
-```php
-sudo su                          # Переход в режим супер пользователя. Затем ввод пароля
-apt-get update                   # Обновление пакетов 
-apt-get install apache2          # Установка вебсервера Apache
-apache2  -v                      # Проверка установленной версии. Также проверить можно перейти на localhost/ в браузере.
-service apache2 stop             # Остановка вебсервера Apache
-service apache2 start            # Запуск вебсервера Apache
-apt-get install mysql-server     # Установка БД MySQL. Установка пароля root для MySQL
-mysql –V                         # Проверка установки
-mysql –uroot –p                  # Работа с MySQL из командой строки. Пароль root
-apt-get install php php-mcrypt php-mysql libapache2-mod-php7.0    # Установка php
+### Установка пакетов
+
+Для удобства работаем через пакетный менеджер ```aptitude``` 
+
 ```
-*[Основные операции при использовании LAMP в Ubuntu 16.04](http://deepark.ru/post_12_%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5+%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B8+%D0%BF%D1%80%D0%B8+%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B8+LAMP+%D0%B2+Ubuntu+16.04.html)
+apt-get install aptitude 
+aptitude update
+aptitude install <package>
+aptitude remove <package>
+aptitude search php | grep 8
+```
+
+### ```PHP``` 
+
+```
+aptitude install php8.2 
+```
+
+Подключение доп. модулей
+
+```
+aptitude install php8.2-curl  # устанавливаем модуль
+php8.2-mysql
+php8.2-fpm
+php8.2-imagick
+php8.2-mysql
+php-mysqli
+php-mysqlnd
+php8.2-pdo-mysql
+php8.2-soap
+php8.2-zip
+php8.2-memcached
+php8.2-xdebug 
+```
+
+```
+/usr/sbin/phpenmod curl       # включаем модуль
+/usr/sbin/phpdismod curl      # выключаем модуль
++ перезагрузка веб сервера
+```
+
+Файлы конфигигураций ```php - apache2```
+
+```
+/etc/php/8.2/apache2/conf.d/  # подключен. модули + php.ini
+/etc/php/8.2/cli/conf.d      # если запускаем php через консоль
+```
+
+
+
+
 
 ### Installing LEMP
 Установка nginx, php, mysql в ОС Linux
@@ -70,4 +106,13 @@ nginx -t                      # Проверяем настройки на ва�
 #Теперь сайт необходимо активировать. Ln –s говорит, что нужно сделать ссылку на файл и поместить ее в следующую директорию
 ln –s /etc/nginx/sites-available/test-lemp.local  /etc/nginx/sites-enabled/test-lemp.local/
 Service nginx restart        # Далее необходимо перезагрузить вебсервер
+```
+
+
+### установка ```mysql```
+ 
+```php
+apt-get install mysql-server     # Установка БД MySQL. Установка пароля root для MySQL
+mysql –V                          
+mysql –uroot –p                  # Работа с MySQL из командой строки. Пароль root
 ```
