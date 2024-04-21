@@ -1,3 +1,5 @@
+### 1. Создаем файл 
+
 > ```touch docker-compose.yml```
 
 ```
@@ -31,6 +33,12 @@ docker-compose exec php bash                # зайти в конт. php
 docker-compose ps                           # проверить
 docker-compose logs mysql                   # просмотр ошибок mysql
 docker-compose restart nginx                # перезапуск контейнера nginx
+```
+
+### Заходим в контейнер nginx и копируем дефолтные настройки в наши настройки. 
+
+```
+docker-compose exec nginx bash
 ```
 
 <details>
@@ -89,12 +97,16 @@ server {
 
 </details>
 
+# 3. Создаем php файлы
+
 > ```src/index.php```
 
 ```php
 <?php
 echo 'Hello, world!!!'; 
 ```
+
+### 4. Правим настройки nginx 
 
 > На хосте создаем папку ```docker/nginx/conf.d/default.conf```
 
@@ -171,3 +183,9 @@ server {
 ```
 
 </details> 
+
+Перезагружаем контейнер nginx
+
+```
+docker-compose restart nginx
+```
