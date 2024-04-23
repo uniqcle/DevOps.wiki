@@ -83,8 +83,13 @@ docker image inspect mydocker:v01    # просмотреть образ
 docker run -d --rm --name container4 -p 80:80 myiage:v4       # запустили образ nginx
 docker run --rm --name mydocker_container mydocker:v01        # запуск image -d
 docker run -it --rm --name myimageit myimage:v01 /bin/bash    # запуск в it режиме
+```
 
-docker rmi mydocker:v01 # удаление
+### Доп. действия
+
+```
+docker exec -it e3aaed5da747 bash   # войти в контейнер
+docker rmi mydocker:v01             # удаление
 ```
 
 
