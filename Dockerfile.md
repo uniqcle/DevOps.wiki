@@ -68,6 +68,7 @@ docker build -t myimage:v01 .              # устанавливаем с ве�
 ```
 docker build .                       # устанавливаем без версии
 docker tag <image id> mydocker:v01   # потом устанавливаем название image
+```
 
 ### 2 шаг. Проверка образа
 
