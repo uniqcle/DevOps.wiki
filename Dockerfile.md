@@ -59,18 +59,29 @@ docker run --rm -d --name containera -p 80:80 -v c:\docker\files\:/var/www/html 
 
 </details>
 
-### Сборка
+### 1 шаг. Сборка образа
 
 ```
 docker build -t myimage:v01 .              # устанавливаем с версией
+```
+или так 
+```
 docker build .                       # устанавливаем без версии
 docker tag <image id> mydocker:v01   # потом устанавливаем название image
 
-docker images                        # просмотр всех образов
-docker image inspect mydocker:v01
+### 2 шаг. Проверка образа
 
-docker run --rm --name mydocker_container mydocker:v01 # запуск image -d
-docker run -it --rm --name myimageit myimage:v01 /bin/bash  # запуск в it режиме
+```
+docker images                        # просмотр всех образов
+docker image inspect mydocker:v01    # просмотреть образ
+```
+
+### 3 шаг. Запуск контейнера на базе образа
+
+```
+docker run -d --rm --name container4 -p 80:80 myiage:v4       # запустили образ nginx
+docker run --rm --name mydocker_container mydocker:v01        # запуск image -d
+docker run -it --rm --name myimageit myimage:v01 /bin/bash    # запуск в it режиме
 
 docker rmi mydocker:v01 # удаление
 ```
