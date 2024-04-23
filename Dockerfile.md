@@ -1,6 +1,21 @@
- 
+ > ```dockerfile```
 
-### Dockerfile Commands  
+```
+FROM ubuntu:22.04
+LABEL author=uniqcle
+RUN apt-get update
+RUN apt-get install nginx -y
+RUN mkdir -p /var/www/mysite  
+RUN	chmod -R 777 /var/www
+WORKDIR /var/www/html/
+COPY  files/  .
+ENV  OWNER=uniqcle
+ENV  TYPE=demo
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"] 
+```
+
+### Команды
 
 ```php
 CMD /bin/bash              # Параметры которые используются при запуске
