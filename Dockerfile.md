@@ -100,12 +100,7 @@ docker run --rm --name mydocker_container mydocker:v01        # запуск ima
 docker run -it --rm --name myimageit myimage:v01 /bin/bash    # запуск в it режиме
 ```
 
-### Доп. действия
 
-```
-docker exec -it e3aaed5da747 bash   # войти в контейнер
-docker rmi mydocker:v01             # удаление
-```
 
 
 
