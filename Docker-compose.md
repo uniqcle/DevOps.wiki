@@ -1,7 +1,14 @@
+> проверка версий
 
-### Docker Compose
+```
+docker compose version  # новая, остальные могут не сработать
+docker-compose -v       
+docker-compose version  
+```
+
+основные команды 
  
-```php
+``` 
 docker-compose build   # Собрать контейнеры на основе Dockerfile
 docker-compose build --no-cache
 docker-compose up      # Поднять контейнеры в интерактивном режиме
