@@ -1,8 +1,8 @@
 > проверка версий
 
 ```
-docker compose version  # новая, остальные могут не сработать
-docker-compose -v       
+docker compose version  # новая, когда используется плагин. Остальные могут не сработать
+docker-compose -v       # старая
 docker-compose version  
 ```
 
