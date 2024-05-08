@@ -42,5 +42,45 @@ networks:
     name: webnet
 ```
 
+### docker compose с неск. контейнерами
+
+```
+version: '3.6'
+services: 
+  php-app:
+    image: php:apache
+    ports:
+      - '80:80'
+    restart: unless-stopped
+    depends_on:
+      - app-db
+      - app-redis
+    networks:
+      - internet
+      - localnet
+
+  app-db:
+    image: postgres
+    restart: unless-stopped
+    environment:
+      - 'POSTGRES_PASSWORD=mysecret'
+    networks: 
+      - localnet
+
+  app-redis: 
+    image: redis
+    restart: unless-stopped
+    networks:
+      - localnet
+
+networks:
+  internet:
+    name: internet
+    driver: bridge
+  localnet:
+    name: localnet
+    driver: bridge
+```
+
 ```docker compose up -d```
 
