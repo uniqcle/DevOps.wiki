@@ -1,9 +1,8 @@
 <details> 
 <summary> Linux </summary> 
 
-* Basics
-  - [Directories](https://github.com/uniqcle/Web-Environment/wiki/Linux#directories)
-  - [Files](https://github.com/uniqcle/Web-Environment/wiki/Linux#files)
+* [Bash](https://github.com/uniqcle/DevOps/wiki/Linux%E2%80%90Bash)
+* [Directories](https://github.com/uniqcle/Web-Environment/wiki/Linux#directories), [Files](https://github.com/uniqcle/Web-Environment/wiki/Linux#files)
 * [LAMP/LEMP](https://github.com/uniqcle/Web-Environment/wiki/LAMP-LEMP)
 * [Vagrant](https://github.com/uniqcle/Web-Environment/wiki/Linux#vagrant)
 * [Sphinx](https://github.com/uniqcle/Web-Environment/wiki/Linux#sphinx)
