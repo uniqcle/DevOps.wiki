@@ -1,6 +1,7 @@
 ```js
-uname 
+uname // просмотр ОС
 Linux
+
 uname -r //версия ядра
 5.15.0.25-generic
 
