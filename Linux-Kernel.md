@@ -9,4 +9,6 @@ uname -r //версия ядра
 echo /etc/*rel*
 cat /etc/lsb-release
 cat /etc/os-release
+
+cat /etc/*rel*
 ```
