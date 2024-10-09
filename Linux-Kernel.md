@@ -1,4 +1,4 @@
-```
+```js
 uname 
 Linux
 uname -r //версия ядра
