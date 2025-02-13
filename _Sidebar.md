@@ -10,6 +10,14 @@
 
 </details>
 
+<details>
+<summary>Bash</summary>
+
+* [Архивы](https://github.com/uniqcle/DevOps/wiki/Архивы)
+
+</details>
+
+
 <details> 
 <summary> GIT </summary> 
 
