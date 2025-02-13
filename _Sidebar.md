@@ -13,7 +13,7 @@
 <details>
 <summary>Bash</summary>
 
-* [Архивы](https://github.com/uniqcle/DevOps/wiki/Архивы)
+* [Архивы](https://github.com/uniqcle/DevOps/wiki/Архивы), [Поиск](https://github.com/uniqcle/DevOps/wiki/Поиск)
 
 </details>
 
