@@ -13,3 +13,15 @@
 Все соединения с клиентами будут оборваны до момента загрузки Nginx’а (обычно занимает несколько секунд).
 
 Перед перезагрузкой не забывайте проверять конфигурацию на правильность.
+
+```js
+systemctl start nginx        # Запуск 
+systemctl stop nginx         # Отключение 
+systemctl restart nginx      # Перезапуск 
+systemctl reload nginx       # Перезагрузка 
+systemctl status nginx       # Проверка состояния службы 
+sudo nginx -t                # Тестирование конфигурации 
+
+systemctl enable nginx       # добавим программу в автозагрузку
+systemctl is-enabled nginx   # проверим его наличие в автозагрузке
+```
