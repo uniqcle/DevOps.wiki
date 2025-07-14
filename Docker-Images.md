@@ -8,6 +8,8 @@ docker search tomcat                # Поиск дистрибутива tomcat
 docker pull tomcat                  # Скачивает дистр. tomcat (просто скачивает)
 docker rmi [image name]             # Удаление image
 docker tag uniqcle:v1 uniqcle:v2    # Создание копии image
+docker container inspect 9065d883c2ee # Информаця по контейнера
+docker container inspect 9065d883c2ee | grep IPAddress # Только IP
 ```
 
 
