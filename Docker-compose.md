@@ -16,6 +16,8 @@ docker-compose up -d   # Поднять контейнеры в режиме д�
 docker compose stop    # останавливаем
 docker-compose down    # "Убить" контейнеры
 docker system prune -a # Удаление кэша
+
+docker logs 853e79d67cc0 # Посмотреть логи контейнера
 ```
 
 ### docker compose с одним контейнером
