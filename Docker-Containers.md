@@ -12,6 +12,7 @@ docker start [container name]              # Запуск контейнера, 
 docker stop [container name]               # Остановка контейнера
 docker rm   [container name]               # Удаление контейнера
 docker exec -it [container name] /bin/bash # Заходим в сам контейнер
+docker exec -it b94063e03015 sh            # или так
 docker attach [container name]             # Также можно зайти
 docker run -i -t ubuntu /bin/bash          # Запускаем конт. с Ubuntu и входим в него
 docker run --name NameOfContainer -i -t ubuntu /bin/bash #Запускаем с новым именем
