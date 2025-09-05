@@ -18,6 +18,8 @@ docker run -i -t ubuntu /bin/bash          # Запускаем конт. с Ubu
 docker run --name NameOfContainer -i -t ubuntu /bin/bash #Запускаем с новым именем
 docker run --rm --name newNameContainer -it ubuntu:14.04 # ключ --rm указывает на то, что после завершения работы контейнер будет удален.
 docker run -h uniq -it ubuntu bash        # инициализируем контейнер под своим именем (с флагом -h)
+
+docker stop $(docker ps -q)               # останавливает все контейнеры
 ```
 
 ## How to use Demon Containers ##
