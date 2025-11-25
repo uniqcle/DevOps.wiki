@@ -22,6 +22,18 @@ docker run -h uniq -it ubuntu bash        # инициализируем кон�
 docker stop $(docker ps -q)               # останавливает все контейнеры
 ```
 
+```
+# зайти в уже запущенный Docker-контейнер под пользователем student
+docker exec -it -u student <имя_или_id_контейнера> /bin/bash
+
+# Проверить наличие пользователя
+docker exec <имя_контейнера> id student
+
+# Запустите его с указанием пользователя
+docker run -it -u student <образ> /bin/bash
+```
+
+
 ## How to use Demon Containers ##
 ```php
 # Данный скрипт работает "в фоне"
