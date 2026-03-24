@@ -1,5 +1,4 @@
-- [```git config```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-config)
-- [```.gitignore```](https://github.com/uniqcle/Web-Environment/wiki/GIT#gitignore)
+- [```git config```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-config), [```.gitignore```](https://github.com/uniqcle/Web-Environment/wiki/GIT#gitignore)
 - [```git clone```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-clone)
 - [```git add```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-add)
 - [```git commit```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-commit)
@@ -8,57 +7,10 @@
 - [```git merge```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-merge)
 - [```git log```](https://github.com/uniqcle/Web-Environment/wiki/GIT#git-log)
 
-### ```git config```
 
-```php 
-git --version                              #Узнать последнюю версию
-system                                     # All users
-global                                     # All repos of the current user
-local                                      # The current repo
-git config --global user.name "uniqcle"    #Настройка пользователя и емейл. 
-git config --global user.email uniqcle@yandex.ru
-git config --global core.editor "code --wait"   //VS Code by default
-git config --global -e                          //open config file
 
-git config --global core.autocrlf true   //on Windows
-git config --global core.autocrlf input  //on Linux/Mac
-git config –-list                          #Выдает список конфигурации 
-#Если что-то одно нужно показать 
-git config user.name                   
-git config user.email     
-git config --system init.defaultBranch master # изменения названия ветки по умолчанию
-                 
-git config –-unset-all –-global user.email #Удаление определенной настройки 
-git init                                   #создать новый проект в текущей папке 
-git init folder-name                       #создать новый проект в указанной папке
-git config --list --global --show-origin   # путь до настроек --local --global --system
-git status --short                         # -s о статусах файлов в укороченном формате
 
-git config --global core.autocrlf true
-```
 
-### ```.gitignore```
-
-```php
-text.txt save as .gitignore -> добавление папок    
-
-#не обрабатывать файлы
-*.a     #имя которых заканчивается на .a    
-*.[oa]  #заканчивающиеся на .o или .a
-*~      #игнорировать все файлы заканчивающиеся на тильду (~)
-!lib.a  #НО отслеживать файл lib.a, несмотря на то, что мы игнорируем все .a файлы с помощью предыдущего правила
-/TODO   #игнорировать только файл TODO находящийся в корневом каталоге, не относится к файлам вида subdir/TODO 
-build/        #игнорировать все файлы в каталоге build/
-doc/*.txt     #игнорировать doc/notes.txt, но не doc/server/arch.txt
-doc/**/*.txt  #игнорировать все .txt файлы в каталоге doc/ 
-```
-
-### ```git clone```
-
-```php
-git clone git://github.com/schacon/grit.git  #клонировать удаленный репозиторий в одноименную папку
-git clone git@github.com:nicothin/web-design.git foldername  # клонировать в папку «foldername» 
-```
 
 ### ```git add```  
 
